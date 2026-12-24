@@ -6,6 +6,7 @@ import { useDashboard } from '../../context/DashboardContext';
 
 export interface EChartsHandle {
   exportPng: (filename: string) => void;
+  resetZoom: () => void;
 }
 
 interface EChartsWrapperProps {
@@ -15,7 +16,7 @@ interface EChartsWrapperProps {
 }
 
 export const EChartsWrapper = forwardRef<EChartsHandle, EChartsWrapperProps>(
-  function EChartsWrapper({ option, height = 340, className = '' }, ref) {
+  function EChartsWrapper({ option, height, className = '' }, ref) {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const chartRef = useRef<echarts.ECharts | null>(null);
     const { theme } = useDashboard();
@@ -58,12 +59,19 @@ export const EChartsWrapper = forwardRef<EChartsHandle, EChartsWrapperProps>(
         a.click();
         document.body.removeChild(a);
       },
+      resetZoom() {
+        chartRef.current?.dispatchAction({
+          type: 'dataZoom',
+          start: 0,
+          end: 100,
+        });
+      },
     }));
 
     return (
       <div
         ref={containerRef}
-        style={{ height: `${height}px`, width: '100%' }}
+        style={height !== undefined ? { height: `${height}px`, width: '100%' } : { width: '100%' }}
         className={className}
       />
     );

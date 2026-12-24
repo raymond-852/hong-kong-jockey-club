@@ -1,9 +1,20 @@
+import { useEffect } from 'react';
 import { BookOpen, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 
 export function ProvenanceDrawer() {
   const { provenanceChartId, closeProvenance, manifest, lang } = useDashboard();
+
+  useEffect(() => {
+    if (!provenanceChartId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeProvenance();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [provenanceChartId, closeProvenance]);
+
   if (!provenanceChartId || !manifest) return null;
 
   const text = t(lang);
@@ -14,13 +25,19 @@ export function ProvenanceDrawer() {
     : (chartMeta?.source_ids ?? []).map((id) => manifest.sources[id]).filter(Boolean);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+    <div
+      className="fixed inset-0 z-[60] flex justify-end bg-black/40 backdrop-blur-[1px]"
+      onClick={closeProvenance}
+      role="dialog"
+      aria-modal="true"
+    >
       <div
         className="flex h-full w-full max-w-lg flex-col border-l shadow-2xl"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-strong)',
         }}
+        onClick={(e) => e.stopPropagation()}
       >
         <div
           className="flex items-center justify-between border-b px-5 py-4"
