@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  /* HKJC Heritage Light Palette */
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f3f1eb;
+  --bg-elevated: #ffffff;
+  --border-subtle: #e5e1d8;
+  --border-strong: #d1cbbd;
+  --text-primary: #14221d;
+  --text-secondary: #4a5953;
+  --text-muted: #6e7c76;
+
+  /* HKJC Brand Heritage Accents */
+  --hkjc-green: #00583c;
+  --hkjc-green-soft: #e6f2ed;
+  --hkjc-navy: #002f6c;
+  --hkjc-navy-soft: #e8eff8;
+  --hkjc-gold: #b89146;
+  --hkjc-gold-soft: #fbf5e8;
+  --hkjc-crimson: #9e2a2b;
+  --hkjc-teal: #0f766e;
+  --hkjc-slate: #475569;
+}
+
+.dark {
+  --bg-canvas: #0c1412;
+  --bg-surface: #131f1b;
+  --bg-surface-alt: #1a2a24;
+  --bg-elevated: #1e312a;
+  --border-subtle: #253a33;
+  --border-strong: #355046;
+  --text-primary: #f1f5f3;
+  --text-secondary: #b6c4be;
+  --text-muted: #82968e;
+
+  --hkjc-green: #22a073;
+  --hkjc-green-soft: #103528;
+  --hkjc-navy: #5c96e6;
+  --hkjc-navy-soft: #14243b;
+  --hkjc-gold: #d4b064;
+  --hkjc-gold-soft: #312713;
+  --hkjc-crimson: #e06c6d;
+  --hkjc-teal: #2dd4bf;
+  --hkjc-slate: #94a3b8;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-serif-editorial {
+  font-family: 'Playfair Display', 'Noto Sans TC', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}

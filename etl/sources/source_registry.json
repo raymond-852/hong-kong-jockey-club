@@ -1,0 +1,104 @@
+{
+  "sources": [
+    {
+      "id": "HKJC_AR_01_06",
+      "title_en": "HKJC Annual Reports (FY2001/02–FY2005/06) & HKSAR Yearbook Summaries",
+      "title_zh": "香港賽馬會年報（2001/02–2005/06年度）及香港年報摘要",
+      "publisher": "The Hong Kong Jockey Club / HKSAR Government",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2001/02–FY2005/06",
+      "notes_en": "Covers pre-football baseline, SARS period (FY2002/03), launch of authorized football betting (Aug 2003), and early multi-channel wagering disclosures.",
+      "notes_zh": "涵蓋足球博彩推出前基準、沙士期間（2002/03）、規範足球博彩啟動（2003年8月）及早期多渠道投注披露。"
+    },
+    {
+      "id": "HKJC_AR_06_13",
+      "title_en": "HKJC Annual Reports (FY2006/07–FY2012/13) & LegCo/IRD Betting Duty Statistics",
+      "title_zh": "香港賽馬會年報（2006/07–2012/13年度）及立法會／稅務局博彩稅統計",
+      "publisher": "The Hong Kong Jockey Club / Inland Revenue Department (IRD)",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2006/07–FY2012/13",
+      "notes_en": "Reflects the 2006 Betting Duty (Amendment) Ordinance transition from gross turnover tax to net stake receipts (NSR) tax for horse racing and subsequent recovery.",
+      "notes_zh": "反映2006年《博彩稅（修訂）條例》將賽馬博彩稅由投注額改為淨投注金收入徵稅及其後復甦趨勢。"
+    },
+    {
+      "id": "HKJC_AR_13_19",
+      "title_en": "HKJC Annual Reports (FY2013/14–FY2018/19) & Season-End Media Releases",
+      "title_zh": "香港賽馬會年報（2013/14–2018/19年度）及季末新聞稿",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2013/14–FY2018/19",
+      "notes_en": "Documents two-way commingling launch (FY2013/14), 88-meeting seasonal expansion, Conghua Racecourse opening (FY2018/19), and HK$3.5B Hong Kong Palace Museum commitment (FY2016/17).",
+      "notes_zh": "記載匯合彩池啟動（2013/14）、88個賽馬日擴展、從化馬場啟用（2018/19）及35億港元香港故宮文化博物館捐款（2016/17）。"
+    },
+    {
+      "id": "HKJC_AR_19_23",
+      "title_en": "HKJC Annual Reports (FY2019/20–FY2022/23) & COVID-19 Operational Disclosures",
+      "title_zh": "香港賽馬會年報（2019/20–2022/23年度）及疫情營運披露",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2019/20–FY2022/23",
+      "notes_en": "Captures closed-door racing bubble operations, Mark Six temporary suspension (Feb–Sep 2020), global football fixture cancellations, and emergency Charities Trust pandemic relief.",
+      "notes_zh": "記錄閉門賽馬氣泡營運、六合彩暫停攪珠（2020年2月至9月）、國際球賽停擺及慈善信託基金疫情緊急支援。"
+    },
+    {
+      "id": "HKJC_AR_23_25",
+      "title_en": "HKJC Annual Reports FY2023/24 & FY2024/25 (Consolidated Financial Highlights)",
+      "title_zh": "香港賽馬會2023/24及2024/25年度年報（綜合財務摘要）",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2023/24–FY2024/25",
+      "notes_en": "Includes Special Football Betting Duty (HK$2.4B/yr), Institute of Philanthropy endowment (FY2023/24), and FY2024/25 Financial Highlights (Total Revenue HK$49.3B, EBITDA HK$35.3B, Membership fees HK$1,338M).",
+      "notes_zh": "涵蓋額外足球博彩稅（每年24億港元）、公益慈善研究院捐款（2023/24）及2024/25財務摘要（總收入493億、EBITDA 353億、會費收入13.38億港元）。"
+    },
+    {
+      "id": "HKJC_AR_25_26",
+      "title_en": "HKJC FY2025/26 Annual Results & Racing Season-End Releases",
+      "title_zh": "香港賽馬會2025/26年度全年業績及馬季煞科公報",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2025/26",
+      "notes_en": "Latest published cycle (ended 30 June 2026): record HK$331.7B turnover, HK$50.8B total revenue, HK$39.3B community contributions, HK$34.4B commingling, and 401,259 tourist racecourse visits.",
+      "notes_zh": "最新公佈財政年度（截至2026年6月30日）：破紀錄3,317億港元投注總額、508億港元總收入、393億港元回饋社會、344億港元匯合彩池及401,259旅客入場人次。"
+    },
+    {
+      "id": "HYAB_LEGCO_STAT",
+      "title_en": "HKSAR Home & Youth Affairs Bureau (HYAB) & LegCo Statutory Papers",
+      "title_zh": "香港特區民政及青年事務局及立法會法定文件",
+      "publisher": "HKSAR Government / Legislative Council",
+      "url": "https://www.hyab.gov.hk/",
+      "period": "FY2001/02–FY2025/26",
+      "notes_en": "Authorizes local race-meeting quotas (88), overseas simulcast day caps (23 → 37 → 53 days), Mark Six statutory distribution (54% prize, 25% duty, 15% Lotteries Fund, 6% commission), and betting duty legislation.",
+      "notes_zh": "核准本地賽馬日上限（88日）、越洋轉播賽馬日上限（23→37→53日）、六合彩法定分配比率（54%獎金、25%博彩稅、15%獎券基金、6%佣金）及博彩稅法例。"
+    },
+    {
+      "id": "HKJC_RACING_STATS",
+      "title_en": "HKJC Racing Fixtures, Handicap Classification & World Pool Releases",
+      "title_zh": "香港賽馬會賽期表、評分班次結構及全球匯合彩池公報",
+      "publisher": "The Hong Kong Jockey Club Racing Operations",
+      "url": "https://racing.hkjc.com/",
+      "period": "FY2001/02–FY2025/26",
+      "notes_en": "Official local race meeting counts, total races per season, Group/Class 1–5 handicap distribution pyramid, and World Pool / simulcast expansion data.",
+      "notes_zh": "官方本地賽馬日及場次統計、分級賽及第一至五班評分賽事分佈結構，以及全球匯合彩池及越洋轉播數據。"
+    },
+    {
+      "id": "HKJC_GOVERNANCE",
+      "title_en": "HKJC Corporate Governance Charter & Membership Disclosures",
+      "title_zh": "香港賽馬會企業管治章程及會員架構披露",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/",
+      "period": "FY2001/02–FY2025/26",
+      "notes_en": "Not-for-profit club governance structure: statutory cap of 200 Voting Members electing 12 Honorary Stewards; broader membership base (~23,000–28,000 across Full, Racing, Corporate, and Clubhouse tiers).",
+      "notes_zh": "非牟利會社管治架構：法定上限200名遴選會員選舉12名義務董事；整體會員規模約23,000至28,000名（涵蓋全費、賽馬、公司及會所會籍）。"
+    },
+    {
+      "id": "HKJC_CHARITIES",
+      "title_en": "The Hong Kong Jockey Club Charities Trust Annual Reports",
+      "title_zh": "香港賽馬會慈善信託基金年報及項目披露",
+      "publisher": "The Hong Kong Jockey Club Charities Trust",
+      "url": "https://charities.hkjc.com/",
+      "period": "FY2001/02–FY2025/26",
+      "notes_en": "Approved donations, number of funded charity and community projects, priority philanthropic pillars, and flagship special commitments.",
+      "notes_zh": "已審批慈善捐款、獲資助慈善及社區項目數目、重點慈善策略範疇及旗艦特別捐款。"
+    }
+  ]
+}

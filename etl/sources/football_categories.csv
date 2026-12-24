@@ -1,0 +1,7 @@
+category_id,label_en,label_zh,approx_matches_fy25_26,share_pct,examples_en,examples_zh,source_ids
+europe_top5,European Top 5 Domestic Leagues,歐洲五大聯賽,1830,15.0,"English Premier League, La Liga, Serie A, Bundesliga, Ligue 1",英超、西甲、意甲、德甲、法甲,HKJC_AR_25_26;HYAB_LEGCO_STAT
+europe_other_cups,Other European Leagues & Domestic Cups,其他歐洲聯賽及本土盃賽,4026,33.0,"EFL Championship, Eredivisie, FA Cup, Liga Portugal, Scottish Premiership",英冠、荷甲、足總盃、葡超、蘇超,HKJC_AR_25_26;HYAB_LEGCO_STAT
+uefa_club,UEFA & Continental Club Competitions,歐洲及洲際球會盃賽,1464,12.0,"UEFA Champions League, Europa League, Conference League, Copa Libertadores, AFC Champions League",歐聯、歐霸、歐協聯、南美自由盃、亞冠,HKJC_AR_25_26;HYAB_LEGCO_STAT
+asia_pacific,Asia-Pacific Leagues,亞太區職業聯賽,2196,18.0,"J-League, K-League, A-League, Hong Kong Premier League (select)",日職、韓職、澳職及精選亞太聯賽,HKJC_AR_25_26;HYAB_LEGCO_STAT
+americas_global,Americas & Other Global Leagues,美洲及其他國際聯賽,1708,14.0,"MLS, Brasileirão, Argentine Primera, Liga MX",美職、巴甲、阿甲、墨超,HKJC_AR_25_26;HYAB_LEGCO_STAT
+international,FIFA / UEFA / AFC National Team Matches,國際國家隊賽事,976,8.0,"FIFA World Cup & Qualifiers, UEFA Nations League, Asian Cup, Copa América",世界盃及外圍賽、歐國聯、亞洲盃、美洲盃,HKJC_AR_25_26;HYAB_LEGCO_STAT

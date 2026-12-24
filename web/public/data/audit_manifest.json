@@ -1,0 +1,294 @@
+{
+  "generated_at": "2026-12-24T03:55:26.808955+00:00",
+  "charts": {
+    "overview_waterfall": {
+      "tier": "Tier 2",
+      "coverage_en": "FY2019/20 – FY2025/26 (Consolidated IFRS Disclosures)",
+      "coverage_zh": "2019/20 – 2025/26年度（綜合財務摘要披露）",
+      "source_ids": [
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26"
+      ],
+      "definition_en": "Traces Gross Wagering & Lottery Turnover → Winning Dividends/Payouts → Wagering Revenue + Non-Gaming Revenue (= Total Club Revenue) → Operating Costs → Operating Surplus / EBITDA → HKSAR Betting Duty, Lotteries Fund & Charities Trust Donations.",
+      "definition_zh": "完整呈現投注及獎券總額 → 派彩及獎金 → 博彩及獎券收入加非博彩收入（= 總收入）→ 營運成本 → 營運盈餘／EBITDA → 政府博彩稅、獎券基金及慈善信託基金捐款流向。",
+      "gap_note_en": "Comparable Total Revenue, Operating Costs, and EBITDA disclosures are charted for FY2019/20–FY2025/26; earlier years (FY2001/02–FY2018/19) used legacy net-margin presentation and are intentionally left null to avoid apples-to-oranges backfills.",
+      "gap_note_zh": "可比對之總收入、營運成本及EBITDA採用2019/20–2025/26年度口徑；較早年度會計列報口徑不同，故留空（null）以維持數據嚴謹。"
+    },
+    "overview_turnover_25y": {
+      "tier": "Tier 1",
+      "coverage_en": "FY2001/02 – FY2025/26 (Full 25 Years)",
+      "coverage_zh": "2001/02 – 2025/26年度（完整25年）",
+      "source_ids": [
+        "HKJC_AR_01_06",
+        "HKJC_AR_06_13",
+        "HKJC_AR_13_19",
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26"
+      ],
+      "definition_en": "Annual gross wagering and lottery turnover across Horse Racing, Football Betting (from FY2003/04 launch), and Mark Six Lottery.",
+      "definition_zh": "涵蓋賽馬、足球博彩（自2003/04年度推出）及六合彩之年度投注總額。",
+      "gap_note_en": "Football Betting is null in FY2001/02–FY2002/03 because authorized football wagering commenced in August 2003 (FY2003/04).",
+      "gap_note_zh": "2001/02及2002/03年度足球博彩為空值，因規範足球博彩於2003年8月（2003/04年度）才正式推出。"
+    },
+    "overview_revenue_community": {
+      "tier": "Tier 1 / Tier 2",
+      "coverage_en": "Community: 25Y (FY01/02–FY25/26) | Revenue/EBITDA: FY19/20–FY25/26",
+      "coverage_zh": "回饋社會：25年完整 | 總收入／EBITDA：2019/20–2025/26",
+      "source_ids": [
+        "HKJC_AR_01_06",
+        "HKJC_AR_06_13",
+        "HKJC_AR_13_19",
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26"
+      ],
+      "definition_en": "Compares 25-year Total Community Contributions (Tax & Betting Duty + Lotteries Fund + Charities Trust Approved Donations) alongside disclosed Club Revenue & EBITDA.",
+      "definition_zh": "對比25年回饋社會總額（博彩稅及利得稅＋獎券基金＋慈善捐款）與近年綜合總收入及EBITDA走勢。",
+      "gap_note_en": "Total Revenue & EBITDA series begin in FY2019/20 to match modern IFRS consolidated highlights.",
+      "gap_note_zh": "總收入及EBITDA數據由2019/20年度起按現行綜合財務摘要口徑列示。"
+    },
+    "racing_meetings_simulcast": {
+      "tier": "Tier 1 / Tier 2",
+      "coverage_en": "Local Meetings/Races: 25Y | Simulcast Days: FY09/10+ | Simulcast Races: FY21/22+",
+      "coverage_zh": "本地賽馬日及場次：25年 | 越洋轉播日：09/10+ | 轉播場次：21/22+",
+      "source_ids": [
+        "HKJC_RACING_STATS",
+        "HYAB_LEGCO_STAT",
+        "HKJC_AR_25_26"
+      ],
+      "definition_en": "Local race meetings (expanded from 78 → 83 → 88), total local races (reaching 865 in FY25/26), and HKSAR-approved overseas simulcast days (reaching 53 days / ~490 races in FY25/26).",
+      "definition_zh": "本地賽馬日（由78增至83再增至88日）、本地賽事總場數（2025/26達865場）及政府核准越洋轉播日數（2025/26擴至53日／約490場）。",
+      "gap_note_en": "Detailed annual overseas simulcast race counts are charted from FY2021/22 onward following the 37-day expansion; earlier years are null.",
+      "gap_note_zh": "詳細年度越洋轉播場數由2021/22年度擴展至37個轉播日起列示，較早年度留空。"
+    },
+    "racing_turnover_mix": {
+      "tier": "Tier 1 / Tier 2",
+      "coverage_en": "Total Racing: 25Y | Commingling & Simulcast Split: FY2013/14 – FY2025/26",
+      "coverage_zh": "賽馬總投注：25年 | 匯合彩池及轉播分項：2013/14 – 2025/26",
+      "source_ids": [
+        "HKJC_AR_13_19",
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26",
+        "HKJC_RACING_STATS"
+      ],
+      "definition_en": "Decomposes Racing Turnover into Local Pool, Overseas Commingling (launched FY2013/14, hitting HK$34.4B across 26 countries in FY25/26), and Simulcast Turnover, alongside Racing Betting Duty.",
+      "definition_zh": "拆解賽馬投注總額為本地彩池、匯合彩池（2013/14推出，2025/26達344億港元覆蓋26國）及越洋轉播投注，並並列賽馬博彩稅。",
+      "gap_note_en": "Commingling & Simulcast turnover split starts in FY2013/14 when two-way commingling commenced.",
+      "gap_note_zh": "匯合彩池及越洋轉播分項數據自2013/14年度啟動雙向匯合彩池起計算。"
+    },
+    "racing_classes": {
+      "tier": "Tier 3",
+      "coverage_en": "FY2025/26 Season Structural Snapshot (865 Local Races)",
+      "coverage_zh": "2025/26馬季賽事班次結構快照（865場本地賽事）",
+      "source_ids": [
+        "HKJC_RACING_STATS"
+      ],
+      "definition_en": "Distribution of local Hong Kong races across Group/Pattern (G1–G3), Handicap Classes 1–5, and Griffin/4YO Classic Series, including rating bands and average prize money.",
+      "definition_zh": "香港本地賽事於分級賽（G1–G3）、第一至五班讓賽及新馬／四歲經典系列之場次分佈、評分區間及平均獎金。",
+      "gap_note_en": "HKJC Annual Reports do not publish a 25-year race-class breakdown table; this panel presents the official FY2025/26 handicap pyramid structure.",
+      "gap_note_zh": "馬會年報未有按年載列25年班次統計表，此圖表呈獻2025/26馬季官方評分班次結構。"
+    },
+    "football_ops_fin": {
+      "tier": "Tier 1 / Tier 2",
+      "coverage_en": "FY2003/04 – FY2025/26 (23 Years Since Launch)",
+      "coverage_zh": "2003/04 – 2025/26年度（推出以來23年）",
+      "source_ids": [
+        "HKJC_AR_01_06",
+        "HKJC_AR_06_13",
+        "HKJC_AR_13_19",
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26",
+        "HYAB_LEGCO_STAT"
+      ],
+      "definition_en": "Tracks Football Betting Turnover, regular Football Betting Duty, Special Football Betting Duty (HK$2.4B/yr from FY2023/24), and annual matches offered (scaling past 12,000 fixtures).",
+      "definition_zh": "追蹤足球博彩投注額、常規足球博彩稅、額外足球博彩稅（2023/24起每年24億港元）及全年開售球賽場數（已逾12,000場）。",
+      "gap_note_en": "FY2001/02–FY2002/03 are null prior to August 2003 authorization. Special Football Betting Duty applies from FY2023/24 to FY2027/28.",
+      "gap_note_zh": "2001/02–2002/03年度尚未推出足球博彩故為空值；額外足球博彩稅由2023/24起為期五年。"
+    },
+    "football_categories": {
+      "tier": "Tier 3",
+      "coverage_en": "FY2025/26 Season Schedule Mix (~12,200 Matches)",
+      "coverage_zh": "2025/26年度開售球賽類別分佈（約12,200場）",
+      "source_ids": [
+        "HKJC_AR_25_26",
+        "HYAB_LEGCO_STAT"
+      ],
+      "definition_en": "Approximate annual fixture composition across European Top 5 Leagues, other European leagues & domestic cups, UEFA/continental club cups, Asia-Pacific, Americas, and FIFA/international fixtures.",
+      "definition_zh": "按歐洲五大聯賽、其他歐洲聯賽及本土盃賽、洲際球會盃賽、亞太區聯賽、美洲聯賽及國際國家隊賽事劃分之年度開售賽事結構。",
+      "gap_note_en": "HKJC does not disclose exact historical per-league match counts across 25 years; proportions reflect current authorized calendar structure.",
+      "gap_note_zh": "馬會並無公開25年按聯賽分類之歷史場數明細，圖表反映現行核准開售賽程結構。"
+    },
+    "marksix_ops_fin": {
+      "tier": "Tier 1",
+      "coverage_en": "FY2001/02 – FY2025/26 (Full 25 Years)",
+      "coverage_zh": "2001/02 – 2025/26年度（完整25年）",
+      "source_ids": [
+        "HKJC_AR_01_06",
+        "HKJC_AR_06_13",
+        "HKJC_AR_13_19",
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26",
+        "HYAB_LEGCO_STAT"
+      ],
+      "definition_en": "Annual Mark Six draws (lottery days), Special Bonus / Snowball draws (expanded to 12/yr from FY24/25), gross turnover, and statutory allocation (54% Prize Fund, 25% Betting Duty, 15% Lotteries Fund, 6% Club Commission).",
+      "definition_zh": "年度六合彩攪珠期數、金多寶特別攪珠次數（2024/25起增至全年12次）、投注總額及法定分配（54%獎金、25%博彩稅、15%獎券基金、6%馬會佣金）。",
+      "gap_note_en": "FY2019/20 and FY2020/21 reflect the official COVID-19 suspension (Feb–Sep 2020) and phased weekly resumption.",
+      "gap_note_zh": "2019/20及2020/21年度反映因應新冠疫情於2020年2月至9月暫停攪珠及分階段復辦之影響。"
+    },
+    "venues_attendance_nongaming": {
+      "tier": "Tier 1 / Tier 2",
+      "coverage_en": "Racecourse Attendance: 25Y | Tourists: FY23/24+ | Non-Gaming Rev: FY19/20+ | Clubhouse Visits: Undisclosed",
+      "coverage_zh": "馬場入場：25年 | 旅客：23/24+ | 非博彩收入：19/20+ | 會所人次：未公開",
+      "source_ids": [
+        "HKJC_AR_13_19",
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26"
+      ],
+      "definition_en": "Tracks combined Sha Tin & Happy Valley racecourse attendance, inbound racing tourism visits (401,259 in FY25/26), and Non-Gaming Revenue split between Membership Fees and Catering/Clubhouse/Other.",
+      "definition_zh": "追蹤沙田及跑馬地馬場總入場人次、內地及海外賽馬旅客人次（2025/26達401,259人次），以及會費與餐飲／會所／其他非博彩收入分項。",
+      "gap_note_en": "HKJC does not publicly disclose annual Clubhouse visitor headcounts in Annual Reports; clubhouse attendance is explicitly marked null / undisclosed rather than estimated.",
+      "gap_note_zh": "馬會年報並無公開各會所年度入場總人次，故會所入場人數明確標示為「未公開披露」，絕不虛構估算。"
+    },
+    "membership_ops_fin": {
+      "tier": "Tier 1 / Tier 2",
+      "coverage_en": "Members & Voting Members: 25Y | Membership Fee Revenue: FY19/20 – FY25/26",
+      "coverage_zh": "會員及遴選會員數目：25年 | 會費收入：2019/20 – 2025/26",
+      "source_ids": [
+        "HKJC_GOVERNANCE",
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26"
+      ],
+      "definition_en": "Tracks HKJC total membership scale (~22,500 → ~28,800), statutory Voting Members cap (200), and annual membership entrance/subscription fee revenue (HK$1,338M in FY24/25).",
+      "definition_zh": "追蹤馬會整體會員規模（約22,500增至約28,800名）、法定200名遴選會員管治架構及年度會費收入（2024/25達13.38億港元）。",
+      "gap_note_en": "Separate audited Membership Fee line items under Other Revenue are charted for FY2019/20–FY2025/26.",
+      "gap_note_zh": "「其他收入」項下獨立披露之會費收入數據由2019/20年度起列示。"
+    },
+    "charity_ops_fin": {
+      "tier": "Tier 1",
+      "coverage_en": "FY2001/02 – FY2025/26 (Full 25 Years)",
+      "coverage_zh": "2001/02 – 2025/26年度（完整25年）",
+      "source_ids": [
+        "HKJC_CHARITIES",
+        "HKJC_AR_01_06",
+        "HKJC_AR_06_13",
+        "HKJC_AR_13_19",
+        "HKJC_AR_19_23",
+        "HKJC_AR_23_25",
+        "HKJC_AR_25_26"
+      ],
+      "definition_en": "25-year HKJC Charities Trust Approved Donations (split between regular allocations and flagship/emergency special donations), projects funded per year, and total direct community return.",
+      "definition_zh": "25年香港賽馬會慈善信託基金已審批捐款（細分常規撥款及旗艦／緊急特別捐款）、每年獲資助項目數目及整體回饋社會總額。",
+      "gap_note_en": "Special spikes reflect landmark single-year approvals: SARS relief (FY02/03), HK Palace Museum (HK$3.5B, FY16/17), COVID-19 relief (FY19/20–FY21/22), Institute of Philanthropy (HK$3.5B, FY23/24), and Tseung Kwan O Public Riding School (HK$1.7B, FY25/26).",
+      "gap_note_zh": "高峰年份反映旗艦特別撥款：抗擊沙士（02/03）、香港故宮文化博物館（35億，16/17）、新冠抗疫（19/20–21/22）、公益慈善研究院（35億，23/24）及將軍澳公眾騎術學校（17億，25/26）。"
+    }
+  },
+  "sources": {
+    "HKJC_AR_01_06": {
+      "id": "HKJC_AR_01_06",
+      "title_en": "HKJC Annual Reports (FY2001/02–FY2005/06) & HKSAR Yearbook Summaries",
+      "title_zh": "香港賽馬會年報（2001/02–2005/06年度）及香港年報摘要",
+      "publisher": "The Hong Kong Jockey Club / HKSAR Government",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2001/02–FY2005/06",
+      "notes_en": "Covers pre-football baseline, SARS period (FY2002/03), launch of authorized football betting (Aug 2003), and early multi-channel wagering disclosures.",
+      "notes_zh": "涵蓋足球博彩推出前基準、沙士期間（2002/03）、規範足球博彩啟動（2003年8月）及早期多渠道投注披露。"
+    },
+    "HKJC_AR_06_13": {
+      "id": "HKJC_AR_06_13",
+      "title_en": "HKJC Annual Reports (FY2006/07–FY2012/13) & LegCo/IRD Betting Duty Statistics",
+      "title_zh": "香港賽馬會年報（2006/07–2012/13年度）及立法會／稅務局博彩稅統計",
+      "publisher": "The Hong Kong Jockey Club / Inland Revenue Department (IRD)",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2006/07–FY2012/13",
+      "notes_en": "Reflects the 2006 Betting Duty (Amendment) Ordinance transition from gross turnover tax to net stake receipts (NSR) tax for horse racing and subsequent recovery.",
+      "notes_zh": "反映2006年《博彩稅（修訂）條例》將賽馬博彩稅由投注額改為淨投注金收入徵稅及其後復甦趨勢。"
+    },
+    "HKJC_AR_13_19": {
+      "id": "HKJC_AR_13_19",
+      "title_en": "HKJC Annual Reports (FY2013/14–FY2018/19) & Season-End Media Releases",
+      "title_zh": "香港賽馬會年報（2013/14–2018/19年度）及季末新聞稿",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2013/14–FY2018/19",
+      "notes_en": "Documents two-way commingling launch (FY2013/14), 88-meeting seasonal expansion, Conghua Racecourse opening (FY2018/19), and HK$3.5B Hong Kong Palace Museum commitment (FY2016/17).",
+      "notes_zh": "記載匯合彩池啟動（2013/14）、88個賽馬日擴展、從化馬場啟用（2018/19）及35億港元香港故宮文化博物館捐款（2016/17）。"
+    },
+    "HKJC_AR_19_23": {
+      "id": "HKJC_AR_19_23",
+      "title_en": "HKJC Annual Reports (FY2019/20–FY2022/23) & COVID-19 Operational Disclosures",
+      "title_zh": "香港賽馬會年報（2019/20–2022/23年度）及疫情營運披露",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2019/20–FY2022/23",
+      "notes_en": "Captures closed-door racing bubble operations, Mark Six temporary suspension (Feb–Sep 2020), global football fixture cancellations, and emergency Charities Trust pandemic relief.",
+      "notes_zh": "記錄閉門賽馬氣泡營運、六合彩暫停攪珠（2020年2月至9月）、國際球賽停擺及慈善信託基金疫情緊急支援。"
+    },
+    "HKJC_AR_23_25": {
+      "id": "HKJC_AR_23_25",
+      "title_en": "HKJC Annual Reports FY2023/24 & FY2024/25 (Consolidated Financial Highlights)",
+      "title_zh": "香港賽馬會2023/24及2024/25年度年報（綜合財務摘要）",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2023/24–FY2024/25",
+      "notes_en": "Includes Special Football Betting Duty (HK$2.4B/yr), Institute of Philanthropy endowment (FY2023/24), and FY2024/25 Financial Highlights (Total Revenue HK$49.3B, EBITDA HK$35.3B, Membership fees HK$1,338M).",
+      "notes_zh": "涵蓋額外足球博彩稅（每年24億港元）、公益慈善研究院捐款（2023/24）及2024/25財務摘要（總收入493億、EBITDA 353億、會費收入13.38億港元）。"
+    },
+    "HKJC_AR_25_26": {
+      "id": "HKJC_AR_25_26",
+      "title_en": "HKJC FY2025/26 Annual Results & Racing Season-End Releases",
+      "title_zh": "香港賽馬會2025/26年度全年業績及馬季煞科公報",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/en-us/news-and-publications/annual-reports",
+      "period": "FY2025/26",
+      "notes_en": "Latest published cycle (ended 30 June 2026): record HK$331.7B turnover, HK$50.8B total revenue, HK$39.3B community contributions, HK$34.4B commingling, and 401,259 tourist racecourse visits.",
+      "notes_zh": "最新公佈財政年度（截至2026年6月30日）：破紀錄3,317億港元投注總額、508億港元總收入、393億港元回饋社會、344億港元匯合彩池及401,259旅客入場人次。"
+    },
+    "HYAB_LEGCO_STAT": {
+      "id": "HYAB_LEGCO_STAT",
+      "title_en": "HKSAR Home & Youth Affairs Bureau (HYAB) & LegCo Statutory Papers",
+      "title_zh": "香港特區民政及青年事務局及立法會法定文件",
+      "publisher": "HKSAR Government / Legislative Council",
+      "url": "https://www.hyab.gov.hk/",
+      "period": "FY2001/02–FY2025/26",
+      "notes_en": "Authorizes local race-meeting quotas (88), overseas simulcast day caps (23 → 37 → 53 days), Mark Six statutory distribution (54% prize, 25% duty, 15% Lotteries Fund, 6% commission), and betting duty legislation.",
+      "notes_zh": "核准本地賽馬日上限（88日）、越洋轉播賽馬日上限（23→37→53日）、六合彩法定分配比率（54%獎金、25%博彩稅、15%獎券基金、6%佣金）及博彩稅法例。"
+    },
+    "HKJC_RACING_STATS": {
+      "id": "HKJC_RACING_STATS",
+      "title_en": "HKJC Racing Fixtures, Handicap Classification & World Pool Releases",
+      "title_zh": "香港賽馬會賽期表、評分班次結構及全球匯合彩池公報",
+      "publisher": "The Hong Kong Jockey Club Racing Operations",
+      "url": "https://racing.hkjc.com/",
+      "period": "FY2001/02–FY2025/26",
+      "notes_en": "Official local race meeting counts, total races per season, Group/Class 1–5 handicap distribution pyramid, and World Pool / simulcast expansion data.",
+      "notes_zh": "官方本地賽馬日及場次統計、分級賽及第一至五班評分賽事分佈結構，以及全球匯合彩池及越洋轉播數據。"
+    },
+    "HKJC_GOVERNANCE": {
+      "id": "HKJC_GOVERNANCE",
+      "title_en": "HKJC Corporate Governance Charter & Membership Disclosures",
+      "title_zh": "香港賽馬會企業管治章程及會員架構披露",
+      "publisher": "The Hong Kong Jockey Club",
+      "url": "https://corporate.hkjc.com/",
+      "period": "FY2001/02–FY2025/26",
+      "notes_en": "Not-for-profit club governance structure: statutory cap of 200 Voting Members electing 12 Honorary Stewards; broader membership base (~23,000–28,000 across Full, Racing, Corporate, and Clubhouse tiers).",
+      "notes_zh": "非牟利會社管治架構：法定上限200名遴選會員選舉12名義務董事；整體會員規模約23,000至28,000名（涵蓋全費、賽馬、公司及會所會籍）。"
+    },
+    "HKJC_CHARITIES": {
+      "id": "HKJC_CHARITIES",
+      "title_en": "The Hong Kong Jockey Club Charities Trust Annual Reports",
+      "title_zh": "香港賽馬會慈善信託基金年報及項目披露",
+      "publisher": "The Hong Kong Jockey Club Charities Trust",
+      "url": "https://charities.hkjc.com/",
+      "period": "FY2001/02–FY2025/26",
+      "notes_en": "Approved donations, number of funded charity and community projects, priority philanthropic pillars, and flagship special commitments.",
+      "notes_zh": "已審批慈善捐款、獲資助慈善及社區項目數目、重點慈善策略範疇及旗艦特別捐款。"
+    }
+  }
+}
