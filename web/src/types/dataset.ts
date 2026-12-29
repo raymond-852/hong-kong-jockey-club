@@ -190,6 +190,11 @@ export interface MembershipRow {
   end_year: number;
   total_members: number;
   voting_members: number;
+  full_members: number | null;
+  racing_other_members: number | null;
+  absent_members: number | null;
+  corporate_members: number | null;
+  racing_club_members: number | null;
   voting_share_pct: number;
   membership_fees_hkdb: number | null;
   fees_per_member_hkd: number | null;

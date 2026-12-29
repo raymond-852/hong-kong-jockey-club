@@ -85,8 +85,8 @@ export function ChartCard({
           if ('markArea' in cloned) cloned.markArea = undefined;
         }
         if (cloned.type === 'pie') {
-          cloned.radius = ['42%', '74%'];
-          cloned.center = ['50%', '44%'];
+          cloned.radius = ['40%', '66%'];
+          cloned.center = ['50%', '43%'];
         }
         return cloned;
       }) as EChartsOption['series'];

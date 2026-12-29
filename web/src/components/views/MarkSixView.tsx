@@ -244,14 +244,46 @@ export function MarkSixView() {
     };
   }, [displayMode, lang, markArea, markLine, palette, slice, theme, visibleFys]);
 
-  // Statutory Donut for latest selected year
+  // Statutory Donut for latest selected year (inside % + outside short label)
   const statutoryDonut = useMemo<EChartsOption>(() => {
+    const slices = [
+      {
+        name: lang === 'zh' ? '獎金彩池 (54%)' : 'Prize Fund (54%)',
+        short: lang === 'zh' ? '獎金彩池' : 'Prize Fund',
+        value: latest.prize_pool_hkdb,
+        color: palette.slate,
+      },
+      {
+        name: lang === 'zh' ? '獎券博彩稅 (25%)' : 'Lottery Duty (25%)',
+        short: lang === 'zh' ? '博彩稅' : 'Duty',
+        value: latest.lottery_duty_hkdb,
+        color: palette.navy,
+      },
+      {
+        name: lang === 'zh' ? '獎券基金 (15%)' : 'Lotteries Fund (15%)',
+        short: lang === 'zh' ? '獎券基金' : 'Lotteries',
+        value: latest.lotteries_fund_hkdb,
+        color: palette.teal,
+      },
+      {
+        name: lang === 'zh' ? '馬會佣金 (6%)' : 'HKJC Commission (6%)',
+        short: lang === 'zh' ? '馬會佣金' : 'Comm.',
+        value: latest.club_commission_hkdb,
+        color: palette.gold,
+      },
+    ];
+
     return {
       tooltip: {
         trigger: 'item',
         backgroundColor: palette.tooltipBg,
         borderColor: palette.tooltipBorder,
         textStyle: { color: palette.textPrimary, fontSize: 12 },
+        formatter: (p: unknown) => {
+          const item = p as { name: string; value: number; percent: number };
+          return `<div style="font-weight:600">${item.name}</div>
+            <div>${fmtCurrencyB(item.value, lang, 2)} (${item.percent}%)</div>`;
+        },
       },
       legend: {
         type: 'scroll',
@@ -263,39 +295,50 @@ export function MarkSixView() {
       series: [
         {
           type: 'pie',
-          radius: ['42%', '68%'],
-          center: ['50%', '40%'],
-          itemStyle: { borderRadius: 6, borderColor: palette.canvasBg, borderWidth: 2 },
+          radius: ['35%', '57%'],
+          center: ['50%', '42%'],
+          itemStyle: { borderRadius: 5, borderColor: palette.canvasBg, borderWidth: 2 },
           label: {
+            show: true,
             position: 'inside',
             color: '#ffffff',
             fontWeight: 600,
-            fontSize: 11,
+            fontSize: 10.5,
             formatter: '{d}%',
           },
           labelLine: { show: false },
-          data: [
-            {
-              name: lang === 'zh' ? '獎金彩池 (54%)' : 'Prize Fund (54%)',
-              value: latest.prize_pool_hkdb,
-              itemStyle: { color: palette.slate },
-            },
-            {
-              name: lang === 'zh' ? '獎券博彩稅 (25%)' : 'Lottery Duty (25%)',
-              value: latest.lottery_duty_hkdb,
-              itemStyle: { color: palette.navy },
-            },
-            {
-              name: lang === 'zh' ? '獎券基金 (15%)' : 'Lotteries Fund (15%)',
-              value: latest.lotteries_fund_hkdb,
-              itemStyle: { color: palette.teal },
-            },
-            {
-              name: lang === 'zh' ? '馬會佣金 (6%)' : 'HKJC Commission (6%)',
-              value: latest.club_commission_hkdb,
-              itemStyle: { color: palette.gold },
-            },
-          ],
+          data: slices.map((s) => ({
+            name: s.name,
+            value: s.value,
+            itemStyle: { color: s.color },
+          })),
+        },
+        {
+          type: 'pie',
+          radius: ['35%', '57%'],
+          center: ['50%', '42%'],
+          silent: true,
+          tooltip: { show: false },
+          itemStyle: { color: 'transparent', borderWidth: 0 },
+          label: {
+            show: true,
+            position: 'outside',
+            color: palette.textPrimary,
+            fontSize: 10.5,
+            fontWeight: 500,
+          },
+          labelLine: {
+            show: true,
+            length: 8,
+            length2: 6,
+            lineStyle: { color: palette.axisLine },
+          },
+          labelLayout: { hideOverlap: true },
+          data: slices.map((s) => ({
+            name: s.name,
+            value: s.value,
+            label: { formatter: s.short },
+          })),
         },
       ],
     };

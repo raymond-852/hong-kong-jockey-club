@@ -105,10 +105,34 @@ export function FootballView() {
     };
   }, [lang, markArea, markLine, palette, slice, visibleFys]);
 
-  // Ops Chart 2: Football Match Categories Donut
+  // Ops Chart 2: Football Match Categories Donut (inside % + outside short label)
   const categoriesOption = useMemo<EChartsOption>(() => {
     const cats = dataset.footballCategories;
     const colors = [palette.navy, palette.green, palette.gold, palette.teal, palette.purple, palette.crimson];
+    const shortLabels: Record<string, { en: string; zh: string }> = {
+      europe_top5: { en: 'Top 5 Eur', zh: '歐洲五大' },
+      europe_other_cups: { en: 'Other Eur', zh: '其他歐洲' },
+      uefa_club: { en: 'UEFA/Cont', zh: '洲際盃賽' },
+      asia_pacific: { en: 'Asia-Pac', zh: '亞太聯賽' },
+      americas_global: { en: 'Americas', zh: '美洲聯賽' },
+      international: { en: 'Intl', zh: '國際賽' },
+    };
+    const pieData = cats.map((c, i) => ({
+      name: lang === 'zh' ? c.label_zh : c.label_en,
+      value: c.approx_matches_fy25_26,
+      itemStyle: { color: colors[i % colors.length] },
+    }));
+    const outerLabelData = cats.map((c) => {
+      const abbr = shortLabels[c.category_id];
+      return {
+        name: lang === 'zh' ? c.label_zh : c.label_en,
+        value: c.approx_matches_fy25_26,
+        label: {
+          formatter: abbr ? (lang === 'zh' ? abbr.zh : abbr.en) : lang === 'zh' ? c.label_zh : c.label_en,
+        },
+      };
+    });
+
     return {
       tooltip: {
         trigger: 'item',
@@ -118,6 +142,7 @@ export function FootballView() {
         formatter: (p: unknown) => {
           const item = p as { dataIndex: number };
           const c = cats[item.dataIndex];
+          if (!c) return '';
           return `<div style="font-weight:600">${lang === 'zh' ? c.label_zh : c.label_en}</div>
             <div>${fmtInt(c.approx_matches_fy25_26)} ${lang === 'zh' ? '場' : 'matches'} (${c.share_pct}%)</div>
             <div style="font-size:11px;opacity:0.8;margin-top:3px">${lang === 'zh' ? c.examples_zh : c.examples_en}</div>`;
@@ -133,22 +158,42 @@ export function FootballView() {
       series: [
         {
           type: 'pie',
-          radius: ['42%', '68%'],
-          center: ['50%', '40%'],
-          itemStyle: { borderRadius: 6, borderColor: palette.canvasBg, borderWidth: 2 },
+          radius: ['35%', '57%'],
+          center: ['50%', '42%'],
+          itemStyle: { borderRadius: 5, borderColor: palette.canvasBg, borderWidth: 2 },
           label: {
+            show: true,
             position: 'inside',
             color: '#ffffff',
             fontWeight: 600,
-            fontSize: 11,
+            fontSize: 10.5,
             formatter: '{d}%',
           },
           labelLine: { show: false },
-          data: cats.map((c, i) => ({
-            name: lang === 'zh' ? c.label_zh : c.label_en,
-            value: c.approx_matches_fy25_26,
-            itemStyle: { color: colors[i % colors.length] },
-          })),
+          data: pieData,
+        },
+        {
+          type: 'pie',
+          radius: ['35%', '57%'],
+          center: ['50%', '42%'],
+          silent: true,
+          tooltip: { show: false },
+          itemStyle: { color: 'transparent', borderWidth: 0 },
+          label: {
+            show: true,
+            position: 'outside',
+            color: palette.textPrimary,
+            fontSize: 10.5,
+            fontWeight: 500,
+          },
+          labelLine: {
+            show: true,
+            length: 8,
+            length2: 6,
+            lineStyle: { color: palette.axisLine },
+          },
+          labelLayout: { hideOverlap: true },
+          data: outerLabelData,
         },
       ],
     };

@@ -474,6 +474,11 @@ def build_membership() -> list[dict[str, Any]]:
     for i, r in enumerate(rows):
         tot = parse_int(r["total_members"])
         voting = parse_int(r["voting_members"])
+        full_m = parse_int(r["full_members"])
+        racing_m = parse_int(r["racing_other_members"])
+        absent_m = parse_int(r["absent_members"])
+        corp_m = parse_int(r["corporate_members"])
+        rc_m = parse_int(r["racing_club_members"])
         fees = parse_float(r["membership_fees_hkdb"])
         prev = out[i - 1] if i > 0 else None
         out.append(
@@ -483,6 +488,11 @@ def build_membership() -> list[dict[str, Any]]:
                 "end_year": parse_int(r["end_year"]),
                 "total_members": tot,
                 "voting_members": voting,
+                "full_members": full_m,
+                "racing_other_members": racing_m,
+                "absent_members": absent_m,
+                "corporate_members": corp_m,
+                "racing_club_members": rc_m,
                 "voting_share_pct": safe_div(voting, tot, 100.0, 2),
                 "membership_fees_hkdb": fees,
                 "fees_per_member_hkd": safe_div(fees, tot, 1_000_000_000.0, 0),
@@ -740,13 +750,13 @@ def build_audit_manifest(registry: dict[str, Any]) -> dict[str, Any]:
         },
         "membership_ops_fin": {
             "tier": "Tier 1 / Tier 2",
-            "coverage_en": "Members & Voting Members: 25Y | Membership Fee Revenue: FY19/20 – FY25/26",
-            "coverage_zh": "會員及遴選會員數目：25年 | 會費收入：2019/20 – 2025/26",
+            "coverage_en": "Total & Voting Members: 25Y | Member Types & Fees: FY19/20 – FY25/26",
+            "coverage_zh": "總會員及遴選會員：25年 | 各類別會員及會費：2019/20 – 2025/26",
             "source_ids": ["HKJC_GOVERNANCE", "HKJC_AR_19_23", "HKJC_AR_23_25", "HKJC_AR_25_26"],
-            "definition_en": "Tracks HKJC total membership scale (~22,500 → ~28,800), statutory Voting Members cap (200), and annual membership entrance/subscription fee revenue (HK$1,338M in FY24/25).",
-            "definition_zh": "追蹤馬會整體會員規模（約22,500增至約28,800名）、法定200名遴選會員管治架構及年度會費收入（2024/25達13.38億港元）。",
-            "gap_note_en": "Separate audited Membership Fee line items under Other Revenue are charted for FY2019/20–FY2025/26.",
-            "gap_note_zh": "「其他收入」項下獨立披露之會費收入數據由2019/20年度起列示。",
+            "definition_en": "Tracks 25-year total Club membership (~22,500 → ~28,800), statutory Voting Members cap (200), FY19/20+ member-type breakdown (Full, Racing & Other, Absent, Corporate, plus separate affiliate The Racing Club), and annual membership fee revenue.",
+            "definition_zh": "追蹤25年馬會整體會員規模（約22,500增至約28,800名）、法定200名遴選會員、2019/20起各類別會員分項（全費、賽馬及其他、旅外、公司會員及獨立附屬競駿會）與年度會費收入。",
+            "gap_note_en": "Audited member-type splits and Membership Fee line items are charted from FY2019/20 onward; earlier years leave tier counts null rather than estimating. Note: The Racing Club (~1,400–1,480) is a separate affiliate club not summed into Total Club Members.",
+            "gap_note_zh": "各類會籍人數及會費分項自2019/20年度起按年報披露列示，較早年度留空而不推算。註：競駿會（約1,400–1,480名）屬獨立附屬會籍，不計入馬會總會員人數內。",
         },
         "charity_ops_fin": {
             "tier": "Tier 1",

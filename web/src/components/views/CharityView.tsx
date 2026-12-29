@@ -99,10 +99,18 @@ export function CharityView() {
     };
   }, [lang, markArea, markLine, palette, slice, visibleFys]);
 
-  // Ops Chart 2: Priority Philanthropic Focus Areas
+  // Ops Chart 2: Priority Philanthropic Focus Areas (inside % + outside short label)
   const pillarsOption = useMemo<EChartsOption>(() => {
     const pillars = dataset.charityPillars;
     const colors = [palette.green, palette.navy, palette.gold, palette.teal, palette.purple];
+    const shortLabels: Record<string, { en: string; zh: string }> = {
+      youth_poverty: { en: 'Youth', zh: '青年扶貧' },
+      healthy_ageing: { en: 'Ageing', zh: '健康耆年' },
+      arts_sports: { en: 'Culture', zh: '體藝文化' },
+      talent_philanthropy: { en: 'Talent', zh: '人才慈善' },
+      sustainability: { en: 'Sustain.', zh: '可持續' },
+    };
+
     return {
       tooltip: {
         trigger: 'item',
@@ -112,6 +120,7 @@ export function CharityView() {
         formatter: (p: unknown) => {
           const item = p as { dataIndex: number };
           const pl = pillars[item.dataIndex];
+          if (!pl) return '';
           return `<div style="font-weight:600">${lang === 'zh' ? pl.label_zh : pl.label_en} (${pl.share_pct}%)</div>
             <div style="font-size:11px;margin-top:3px;opacity:0.85">${lang === 'zh' ? pl.examples_zh : pl.examples_en}</div>`;
         },
@@ -126,14 +135,15 @@ export function CharityView() {
       series: [
         {
           type: 'pie',
-          radius: ['42%', '68%'],
-          center: ['50%', '40%'],
-          itemStyle: { borderRadius: 6, borderColor: palette.canvasBg, borderWidth: 2 },
+          radius: ['35%', '57%'],
+          center: ['50%', '42%'],
+          itemStyle: { borderRadius: 5, borderColor: palette.canvasBg, borderWidth: 2 },
           label: {
+            show: true,
             position: 'inside',
             color: '#ffffff',
             fontWeight: 600,
-            fontSize: 11,
+            fontSize: 10.5,
             formatter: '{d}%',
           },
           labelLine: { show: false },
@@ -142,6 +152,38 @@ export function CharityView() {
             value: pl.share_pct,
             itemStyle: { color: colors[idx % colors.length] },
           })),
+        },
+        {
+          type: 'pie',
+          radius: ['35%', '57%'],
+          center: ['50%', '42%'],
+          silent: true,
+          tooltip: { show: false },
+          itemStyle: { color: 'transparent', borderWidth: 0 },
+          label: {
+            show: true,
+            position: 'outside',
+            color: palette.textPrimary,
+            fontSize: 10.5,
+            fontWeight: 500,
+          },
+          labelLine: {
+            show: true,
+            length: 8,
+            length2: 6,
+            lineStyle: { color: palette.axisLine },
+          },
+          labelLayout: { hideOverlap: true },
+          data: pillars.map((pl) => {
+            const abbr = shortLabels[pl.pillar_id];
+            return {
+              name: lang === 'zh' ? pl.label_zh : pl.label_en,
+              value: pl.share_pct,
+              label: {
+                formatter: abbr ? (lang === 'zh' ? abbr.zh : abbr.en) : lang === 'zh' ? pl.label_zh : pl.label_en,
+              },
+            };
+          }),
         },
       ],
     };

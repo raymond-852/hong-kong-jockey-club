@@ -28,8 +28,86 @@ export function MembershipView() {
     palette
   );
 
-  // Ops Chart: Total Members vs Voting Members (Capped 200)
+  // Ops Chart: Total Members + FY19/20+ Member Types (Stacked Bars + Affiliate Line) vs Voting & Corporate Cap (RHS)
   const membersOption = useMemo<EChartsOption>(() => {
+    const isShare = displayMode === 'share';
+
+    if (isShare) {
+      return {
+        tooltip: {
+          trigger: 'axis',
+          backgroundColor: palette.tooltipBg,
+          borderColor: palette.tooltipBorder,
+          textStyle: { color: palette.textPrimary, fontSize: 12 },
+        },
+        legend: {
+          type: 'scroll',
+          top: 4,
+          itemWidth: 12,
+          itemHeight: 8,
+          textStyle: { color: palette.textSecondary, fontSize: 11 },
+        },
+        grid: { top: 68, right: 24, bottom: 34, left: 54, containLabel: true },
+        xAxis: {
+          type: 'category',
+          data: visibleFys,
+          axisLine: { lineStyle: { color: palette.axisLine } },
+          axisLabel: { color: palette.textSecondary, fontSize: 11 },
+        },
+        yAxis: {
+          type: 'value',
+          max: 100,
+          name: lang === 'zh' ? '佔總會員 (%)' : 'Share (%)',
+          axisLabel: { color: palette.textSecondary, formatter: '{value}%' },
+          splitLine: { lineStyle: { color: palette.splitLine } },
+        },
+        series: [
+          {
+            name: lang === 'zh' ? '全費會員 (FY19/20+)' : 'Full Members (FY19/20+)',
+            type: 'bar',
+            stack: 'mshare',
+            barMaxWidth: 26,
+            itemStyle: { color: palette.navy },
+            data: slice.map((r) =>
+              r.full_members !== null ? Number(((r.full_members / r.total_members) * 100).toFixed(1)) : null
+            ),
+            markLine,
+            markArea,
+          },
+          {
+            name: lang === 'zh' ? '賽馬及其他會員 (FY19/20+)' : 'Racing & Other Members (FY19/20+)',
+            type: 'bar',
+            stack: 'mshare',
+            barMaxWidth: 26,
+            itemStyle: { color: palette.teal },
+            data: slice.map((r) =>
+              r.racing_other_members !== null ? Number(((r.racing_other_members / r.total_members) * 100).toFixed(1)) : null
+            ),
+          },
+          {
+            name: lang === 'zh' ? '旅外會員 (FY19/20+)' : 'Absent Members (FY19/20+)',
+            type: 'bar',
+            stack: 'mshare',
+            barMaxWidth: 26,
+            itemStyle: { color: palette.slate },
+            data: slice.map((r) =>
+              r.absent_members !== null ? Number(((r.absent_members / r.total_members) * 100).toFixed(1)) : null
+            ),
+          },
+          {
+            name: lang === 'zh' ? '公司會員 (FY19/20+)' : 'Corporate Members (FY19/20+)',
+            type: 'bar',
+            stack: 'mshare',
+            barMaxWidth: 26,
+            itemStyle: { color: palette.amber, borderRadius: [3, 3, 0, 0] },
+            data: slice.map((r) =>
+              r.corporate_members !== null ? Number(((r.corporate_members / r.total_members) * 100).toFixed(2)) : null
+            ),
+          },
+        ],
+      };
+    }
+
     return {
       tooltip: {
         trigger: 'axis',
@@ -37,8 +115,14 @@ export function MembershipView() {
         borderColor: palette.tooltipBorder,
         textStyle: { color: palette.textPrimary, fontSize: 12 },
       },
-      legend: { top: 6, textStyle: { color: palette.textSecondary, fontSize: 11 } },
-      grid: baseChartGrid(true),
+      legend: {
+        type: 'scroll',
+        top: 4,
+        itemWidth: 12,
+        itemHeight: 8,
+        textStyle: { color: palette.textSecondary, fontSize: 11 },
+      },
+      grid: { top: 68, right: 56, bottom: 34, left: 56, containLabel: true },
       xAxis: {
         type: 'category',
         data: visibleFys,
@@ -48,26 +132,61 @@ export function MembershipView() {
       yAxis: [
         {
           type: 'value',
-          min: 20000,
-          name: lang === 'zh' ? '會員總數' : 'Total Members',
-          axisLabel: { color: palette.textSecondary },
+          min: 0,
+          max: 32000,
+          name: lang === 'zh' ? '會員人數 (左軸)' : 'Members (LHS)',
+          nameTextStyle: { color: palette.textSecondary, fontSize: 11 },
+          axisLabel: { color: palette.textSecondary, fontSize: 11 },
           splitLine: { lineStyle: { color: palette.splitLine } },
         },
         {
           type: 'value',
           min: 0,
           max: 250,
-          name: lang === 'zh' ? '遴選會員上限' : 'Voting Cap',
-          axisLabel: { color: palette.textSecondary },
+          name: lang === 'zh' ? '遴選／公司 (右軸)' : 'Voting / Corp (RHS)',
+          nameTextStyle: { color: palette.textSecondary, fontSize: 11 },
+          axisLabel: { color: palette.textSecondary, fontSize: 11 },
           splitLine: { show: false },
         },
       ],
       series: [
         {
-          name: lang === 'zh' ? '整體會員人數' : 'Total Club Members',
+          name: lang === 'zh' ? '全費會員 (FY19/20+)' : 'Full Members (FY19/20+)',
+          type: 'bar',
+          stack: 'tiers',
+          barMaxWidth: 22,
+          itemStyle: { color: palette.navy },
+          data: slice.map((r) => r.full_members),
+        },
+        {
+          name: lang === 'zh' ? '賽馬及其他會員 (FY19/20+)' : 'Racing & Other (FY19/20+)',
+          type: 'bar',
+          stack: 'tiers',
+          barMaxWidth: 22,
+          itemStyle: { color: palette.teal },
+          data: slice.map((r) => r.racing_other_members),
+        },
+        {
+          name: lang === 'zh' ? '旅外會員 (FY19/20+)' : 'Absent Members (FY19/20+)',
+          type: 'bar',
+          stack: 'tiers',
+          barMaxWidth: 22,
+          itemStyle: { color: palette.slate },
+          data: slice.map((r) => r.absent_members),
+        },
+        {
+          name: lang === 'zh' ? '公司會員 (堆疊)' : 'Corporate (Stacked)',
+          type: 'bar',
+          stack: 'tiers',
+          barMaxWidth: 22,
+          itemStyle: { color: palette.amber, borderRadius: [3, 3, 0, 0] },
+          data: slice.map((r) => r.corporate_members),
+        },
+        {
+          name: lang === 'zh' ? '整體馬會會員總數 (25年)' : 'Total Club Members (25Y)',
           type: 'line',
           smooth: true,
-          areaStyle: { color: theme === 'dark' ? 'rgba(34,160,115,0.18)' : 'rgba(0,88,60,0.12)' },
+          symbolSize: 5,
           itemStyle: { color: palette.green },
           lineStyle: { width: 2.8 },
           data: slice.map((r) => r.total_members),
@@ -75,16 +194,35 @@ export function MembershipView() {
           markArea,
         },
         {
-          name: lang === 'zh' ? '遴選會員 (法定上限200名, 右軸)' : 'Voting Members (Statutory Cap 200, RHS)',
+          name: lang === 'zh' ? '競駿會會員 (獨立附屬, FY19/20+)' : 'The Racing Club (Affiliate, FY19/20+)',
+          type: 'line',
+          smooth: true,
+          symbolSize: 5,
+          itemStyle: { color: palette.purple },
+          lineStyle: { width: 2.2, type: 'dashed' },
+          data: slice.map((r) => r.racing_club_members),
+        },
+        {
+          name: lang === 'zh' ? '遴選會員 (上限200, 右軸)' : 'Voting Members (Cap 200, RHS)',
           type: 'line',
           yAxisIndex: 1,
+          symbolSize: 4,
           itemStyle: { color: palette.gold },
-          lineStyle: { width: 2.5, type: 'dashed' },
+          lineStyle: { width: 2.4, type: 'dashed' },
           data: slice.map((r) => r.voting_members),
+        },
+        {
+          name: lang === 'zh' ? '公司會員 (右軸, FY19/20+)' : 'Corporate Members (RHS, FY19/20+)',
+          type: 'line',
+          yAxisIndex: 1,
+          symbolSize: 5,
+          itemStyle: { color: palette.amber },
+          lineStyle: { width: 2, type: 'dotted' },
+          data: slice.map((r) => r.corporate_members),
         },
       ],
     };
-  }, [lang, markArea, markLine, palette, slice, theme, visibleFys]);
+  }, [displayMode, lang, markArea, markLine, palette, slice, visibleFys]);
 
   // Fin Chart: Membership Fees Revenue & Avg Fee per Member
   const feeSlice = slice.filter((r) => r.membership_fees_hkdb !== null);
@@ -199,23 +337,37 @@ export function MembershipView() {
       />
 
       <ChartCard
-        title={lang === 'zh' ? '25年會員人數與遴選會員（法定上限200名）走勢' : '25-Year Total Membership vs. Statutory Voting Members Cap'}
+        title={
+          lang === 'zh'
+            ? '25年會員人數、各類會籍構成及遴選會員（法定上限200名）'
+            : '25-Year Total Membership, Member Types (FY19/20+) & Statutory Voting Cap'
+        }
         subtitle={
           lang === 'zh'
-            ? '會員基礎隨2008年北京會所、競駿會及2020年跑馬地新會所啟用穩步擴大，遴選會員則維持200名上限'
-            : 'Broader fellowship expanded alongside Beijing Clubhouse (2008) & HV New Clubhouse (2020) while Voting Members remain capped at 200'
+            ? '2019/20起拆解全費、賽馬及其他、旅外、公司會員及獨立附屬競駿會（點擊圖例可篩選任何類別）'
+            : 'Stacked bars (FY19/20+) decompose Full, Racing & Other, Absent & Corporate tiers summing to Total Club Members, alongside affiliate Racing Club & Voting Cap (200)'
         }
         chartId="membership_ops_fin"
         option={membersOption}
-        height={330}
+        height={370}
         exportFilename="hkjc_membership_counts"
         onExportCsv={() =>
           downloadCsv('hkjc_membership_counts', slice, [
             { key: 'fy', header: 'Fiscal Year', getValue: (r) => r.fy },
-            { key: 'total_members', header: 'Total Members', getValue: (r) => r.total_members },
-            { key: 'voting_members', header: 'Voting Members', getValue: (r) => r.voting_members },
+            { key: 'total_members', header: 'Total Club Members', getValue: (r) => r.total_members },
+            { key: 'full_members', header: 'Full Members', getValue: (r) => r.full_members },
+            { key: 'racing_other_members', header: 'Racing & Other Members', getValue: (r) => r.racing_other_members },
+            { key: 'absent_members', header: 'Absent Members', getValue: (r) => r.absent_members },
+            { key: 'corporate_members', header: 'Corporate Members', getValue: (r) => r.corporate_members },
+            { key: 'racing_club_members', header: 'The Racing Club (Affiliate)', getValue: (r) => r.racing_club_members },
+            { key: 'voting_members', header: 'Voting Members (Cap)', getValue: (r) => r.voting_members },
             { key: 'voting_share_pct', header: 'Voting Share (%)', getValue: (r) => r.voting_share_pct },
           ])
+        }
+        footnote={
+          lang === 'zh'
+            ? '註：競駿會（約1,380–1,480名）屬獨立附屬會籍，以虛線單獨列示而不計入馬會總會員人數內；遴選會員（上限200名）由全費會員中選出。'
+            : 'Note: The Racing Club (~1,380–1,480 members) is a separate affiliate club plotted as a dashed line and not summed into Total Club Members; Voting Members (capped at 200) are elected from within Full Members.'
         }
       />
 

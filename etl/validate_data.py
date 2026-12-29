@@ -137,9 +137,22 @@ def main() -> int:
                 f"{row['fy']} non-gaming revenue split",
             )
 
-    # 8. Membership governance cap check & Charity regular+special check
+    # 8. Membership governance cap & member-type reconciliation check
     for row in membership:
         assert row["voting_members"] == 200, f"{row['fy']} Voting Members cap expected 200"
+        if row["end_year"] < 2020:
+            assert row["full_members"] is None, f"{row['fy']} member-type split should be null pre-FY19/20"
+        else:
+            tier_sum = (
+                row["full_members"]
+                + row["racing_other_members"]
+                + row["absent_members"]
+                + row["corporate_members"]
+            )
+            assert tier_sum == row["total_members"], (
+                f"{row['fy']} member-type sum {tier_sum} != total_members {row['total_members']}"
+            )
+            assert row["racing_club_members"] is not None, f"{row['fy']} missing racing_club_members"
     for row in charity:
         assert_close(
             row["regular_donations_hkdb"] + row["special_donations_hkdb"],
