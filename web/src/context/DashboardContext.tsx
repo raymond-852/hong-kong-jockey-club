@@ -32,6 +32,9 @@ interface DashboardContextValue {
   provenanceChartId: string | null;
   openProvenance: (chartId: string) => void;
   closeProvenance: () => void;
+  feedbackOpen: boolean;
+  openFeedback: () => void;
+  closeFeedback: () => void;
   waterfallFy: string;
   setWaterfallFy: (fy: string) => void;
 }
@@ -53,6 +56,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>('en');
   const [theme, setTheme] = useState<ThemeMode>('light');
   const [provenanceChartId, setProvenanceChartId] = useState<string | null>(null);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [waterfallFy, setWaterfallFy] = useState<string>('FY2025/26');
 
   useEffect(() => {
@@ -149,6 +153,9 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       provenanceChartId,
       openProvenance: (id: string) => setProvenanceChartId(id),
       closeProvenance: () => setProvenanceChartId(null),
+      feedbackOpen,
+      openFeedback: () => setFeedbackOpen(true),
+      closeFeedback: () => setFeedbackOpen(false),
       waterfallFy,
       setWaterfallFy,
     }),
@@ -166,6 +173,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       lang,
       theme,
       provenanceChartId,
+      feedbackOpen,
       waterfallFy,
     ]
   );

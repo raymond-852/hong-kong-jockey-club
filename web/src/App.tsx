@@ -5,6 +5,7 @@ import { Header } from './components/layout/Header';
 import { BusinessTabBar } from './components/layout/BusinessTabBar';
 import { GlobalFilterBar } from './components/layout/GlobalFilterBar';
 import { ProvenanceDrawer } from './components/common/ProvenanceDrawer';
+import { FeedbackModal } from './components/common/FeedbackModal';
 import { OverviewView } from './components/views/OverviewView';
 import { RacingView } from './components/views/RacingView';
 import { FootballView } from './components/views/FootballView';
@@ -14,8 +15,9 @@ import { MembershipView } from './components/views/MembershipView';
 import { CharityView } from './components/views/CharityView';
 
 function DashboardShell() {
-  const { loading, error, activeTab, lang, dataset } = useDashboard();
+  const { loading, error, activeTab, lang, dataset, openFeedback } = useDashboard();
   const text = t(lang);
+  const feedbackLogoSrc = `${import.meta.env.BASE_URL}images/feedback-logo.png`;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -75,15 +77,35 @@ function DashboardShell() {
           <p className="max-w-3xl leading-relaxed" style={{ color: 'var(--text-muted)' }}>
             {text.footerNote}
           </p>
-          {dataset && (
-            <div className="shrink-0 tabular-nums" style={{ color: 'var(--text-muted)' }}>
-              {dataset.meta.period_start} – {dataset.meta.period_end} ({dataset.meta.num_years}Y)
-            </div>
-          )}
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={openFeedback}
+              className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-opacity hover:opacity-85 cursor-pointer"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                backgroundColor: 'var(--bg-surface-alt)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <img
+                src={feedbackLogoSrc}
+                alt=""
+                className="h-4 w-4 rounded-full bg-white object-contain"
+              />
+              <span>{text.feedbackBtn}</span>
+            </button>
+            {dataset && (
+              <div className="shrink-0 tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                {dataset.meta.period_start} – {dataset.meta.period_end} ({dataset.meta.num_years}Y)
+              </div>
+            )}
+          </div>
         </div>
       </footer>
 
       <ProvenanceDrawer />
+      <FeedbackModal />
     </div>
   );
 }

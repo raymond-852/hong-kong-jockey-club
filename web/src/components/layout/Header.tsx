@@ -3,8 +3,9 @@ import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 
 export function Header() {
-  const { lang, setLang, theme, toggleTheme, openProvenance } = useDashboard();
+  const { lang, setLang, theme, toggleTheme, openProvenance, openFeedback } = useDashboard();
   const text = t(lang);
+  const feedbackLogoSrc = `${import.meta.env.BASE_URL}images/feedback-logo.png`;
 
   return (
     <header
@@ -58,6 +59,24 @@ export function Header() {
           >
             <BookCheck className="h-3.5 w-3.5" style={{ color: 'var(--hkjc-green)' }} />
             <span>{text.auditSummaryBtn}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={openFeedback}
+            className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-85 cursor-pointer"
+            style={{
+              borderColor: 'var(--border-subtle)',
+              backgroundColor: 'var(--bg-surface-alt)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <img
+              src={feedbackLogoSrc}
+              alt=""
+              className="h-4 w-4 rounded-full bg-white object-contain"
+            />
+            <span>{text.feedbackBtn}</span>
           </button>
 
           <button
