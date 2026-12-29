@@ -7,7 +7,8 @@
  * The modal automatically appends `?embedded=true` for the iframe while
  * keeping the clean responder URL for the "Open in Google Forms" button.
  */
-export const GOOGLE_FORM_URL = '';
+export const GOOGLE_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSeF9GBEMeHUAJYMGT-apK3-B_YfrQw_FeIoneOhOr5JefcgKw/viewform';
 
 export function getGoogleFormEmbedUrl(url: string): string {
   const trimmed = url.trim();
