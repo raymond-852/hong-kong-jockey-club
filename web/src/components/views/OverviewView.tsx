@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import type { EChartsOption } from 'echarts';
+import { useMemo, useState } from 'react';
+import type { EChartsOption, LineSeriesOption } from 'echarts';
 import { ArrowRight, Layers, TrendingUp } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
@@ -28,6 +28,7 @@ export function OverviewView() {
 
   const text = t(lang);
   const palette = getChartPalette(theme);
+  const [trendScale, setTrendScale] = useState<'dual' | 'log' | 'indexed'>('dual');
   const slice = dataset.financials.slice(startIdx, endIdx + 1);
   const latest = slice[slice.length - 1];
   const first = slice[0];
@@ -163,6 +164,309 @@ export function OverviewView() {
       ],
     };
   }, [activeWfRow, lang, palette]);
+
+  // Chart 1B: All 9 Financial Components Multi-Year Trend
+  const indexedAnchorRow = useMemo(() => {
+    return slice.find((r) => r.total_revenue_hkdb !== null) ?? slice[0];
+  }, [slice]);
+
+  const financialComponentsOption = useMemo<EChartsOption>(() => {
+    const isShare = displayMode === 'share';
+    const isYoy = displayMode === 'yoy';
+    const effectiveScale: 'dual' | 'log' | 'indexed' | 'pct' | 'yoy' = isShare
+      ? 'pct'
+      : isYoy
+        ? 'yoy'
+        : trendScale;
+
+    type ComponentDef = {
+      key: string;
+      nameEn: string;
+      nameZh: string;
+      color: string;
+      axis: 0 | 1;
+      lineType?: 'solid' | 'dashed' | 'dotted';
+      width?: number;
+      getVal: (r: (typeof slice)[number]) => number | null;
+    };
+
+    const defs: ComponentDef[] = [
+      {
+        key: 'gross_turnover',
+        nameEn: 'Gross Turnover (LHS)',
+        nameZh: '投注及獎券總額 (左軸)',
+        color: palette.navy,
+        axis: 0,
+        lineType: 'solid',
+        width: 2.8,
+        getVal: (r) => r.total_turnover_hkdb,
+      },
+      {
+        key: 'winning_payouts',
+        nameEn: 'Winning Payouts (LHS)',
+        nameZh: '派彩及獎金 (左軸)',
+        color: palette.slate,
+        axis: 0,
+        lineType: 'dashed',
+        width: 2.2,
+        getVal: (r) => r.payouts_dividends_hkdb,
+      },
+      {
+        key: 'total_revenue',
+        nameEn: 'Total Club Revenue',
+        nameZh: '總收入',
+        color: palette.green,
+        axis: 1,
+        lineType: 'solid',
+        width: 2.8,
+        getVal: (r) => r.total_revenue_hkdb,
+      },
+      {
+        key: 'wagering_revenue',
+        nameEn: 'Wagering Revenue',
+        nameZh: '博彩及獎券收入',
+        color: palette.teal,
+        axis: 1,
+        lineType: 'dashed',
+        width: 2.2,
+        getVal: (r) => r.wagering_revenue_hkdb,
+      },
+      {
+        key: 'ebitda',
+        nameEn: 'Operating EBITDA',
+        nameZh: '營運盈餘 (EBITDA)',
+        color: palette.purple,
+        axis: 1,
+        lineType: 'solid',
+        width: 2.4,
+        getVal: (r) => r.ebitda_hkdb,
+      },
+      {
+        key: 'tax_duty_lotteries',
+        nameEn: 'Tax, Duty & Lotteries Fund',
+        nameZh: '博彩稅及獎券基金',
+        color: palette.amber,
+        axis: 1,
+        lineType: 'solid',
+        width: 2.2,
+        getVal: (r) => Number((r.betting_duty_tax_hkdb + r.lotteries_fund_hkdb).toFixed(2)),
+      },
+      {
+        key: 'operating_costs',
+        nameEn: 'Operating Costs',
+        nameZh: '營運成本',
+        color: palette.crimson,
+        axis: 1,
+        lineType: 'dashed',
+        width: 2,
+        getVal: (r) => r.operating_costs_hkdb,
+      },
+      {
+        key: 'charity_donations',
+        nameEn: 'Charities Trust Donations',
+        nameZh: '慈善信託基金捐款',
+        color: palette.gold,
+        axis: 1,
+        lineType: 'solid',
+        width: 2.2,
+        getVal: (r) => r.charity_donations_hkdb,
+      },
+      {
+        key: 'non_gaming_revenue',
+        nameEn: 'Non-Gaming Revenue',
+        nameZh: '非博彩收入',
+        color: '#0284c7',
+        axis: 1,
+        lineType: 'dotted',
+        width: 2.2,
+        getVal: (r) => r.non_gaming_revenue_hkdb,
+      },
+    ];
+
+    const series: LineSeriesOption[] = defs.map((def, defIdx) => {
+      const displayName =
+        effectiveScale === 'dual'
+          ? lang === 'zh'
+            ? def.nameZh
+            : def.nameEn
+          : (lang === 'zh' ? def.nameZh : def.nameEn).replace(/\s*\((LHS|左軸)\)/g, '');
+
+      const anchorVal =
+        def.getVal(indexedAnchorRow) ??
+        slice.map((r) => def.getVal(r)).find((v): v is number => v !== null && v > 0) ??
+        null;
+
+      const data = slice.map((row, idx) => {
+        const val = def.getVal(row);
+        if (val === null) return null;
+        if (effectiveScale === 'pct') {
+          if (!row.total_turnover_hkdb) return null;
+          return Number(((val / row.total_turnover_hkdb) * 100).toFixed(2));
+        }
+        if (effectiveScale === 'yoy') {
+          const prevRow =
+            idx > 0
+              ? slice[idx - 1]
+              : startIdx > 0
+                ? dataset.financials[startIdx - 1]
+                : null;
+          const prevVal = prevRow ? def.getVal(prevRow) : null;
+          if (prevVal === null || prevVal === 0) return null;
+          return Number((((val - prevVal) / prevVal) * 100).toFixed(2));
+        }
+        if (effectiveScale === 'indexed') {
+          if (anchorVal === null || anchorVal === 0) return null;
+          return Number(((val / anchorVal) * 100).toFixed(1));
+        }
+        return val;
+      });
+
+      const baseMarkLine =
+        effectiveScale === 'indexed' && defIdx === 0
+          ? {
+              symbol: ['none', 'none'] as [string, string],
+              silent: true,
+              lineStyle: { type: 'dotted' as const, color: palette.slate, width: 1.4 },
+              data: [
+                {
+                  yAxis: 100,
+                  label: {
+                    show: true,
+                    position: 'insideStartTop' as const,
+                    formatter: `${indexedAnchorRow.fy_short} = 100`,
+                    fontSize: 10,
+                    color: palette.textSecondary,
+                  },
+                },
+                ...(markLine?.data ?? []),
+              ],
+            }
+          : defIdx === 0
+            ? markLine
+            : undefined;
+
+      return {
+        name: displayName,
+        type: 'line',
+        yAxisIndex: effectiveScale === 'dual' ? def.axis : 0,
+        smooth: true,
+        connectNulls: false,
+        symbolSize: 5,
+        itemStyle: { color: def.color },
+        lineStyle: { width: def.width ?? 2.2, type: def.lineType ?? 'solid' },
+        data,
+        ...(baseMarkLine ? { markLine: baseMarkLine } : {}),
+        ...(defIdx === 0 && markArea ? { markArea } : {}),
+      };
+    });
+
+    const yAxis: EChartsOption['yAxis'] =
+      effectiveScale === 'dual'
+        ? [
+            {
+              type: 'value',
+              name: lang === 'zh' ? '總額／派彩 (HK$B)' : 'Gross / Payouts (HK$B)',
+              nameTextStyle: { color: palette.textSecondary, fontSize: 11 },
+              axisLabel: { color: palette.textSecondary, fontSize: 11 },
+              splitLine: { lineStyle: { color: palette.splitLine } },
+            },
+            {
+              type: 'value',
+              name: lang === 'zh' ? '收入／成本／貢獻 (HK$B)' : 'P&L & Community (HK$B)',
+              nameTextStyle: { color: palette.textSecondary, fontSize: 11 },
+              axisLabel: { color: palette.textSecondary, fontSize: 11 },
+              splitLine: { show: false },
+            },
+          ]
+        : effectiveScale === 'log'
+          ? {
+              type: 'log',
+              logBase: 10,
+              name: lang === 'zh' ? '對數尺度 (HK$B)' : 'Log Scale (HK$B)',
+              nameTextStyle: { color: palette.textSecondary, fontSize: 11 },
+              axisLabel: { color: palette.textSecondary, fontSize: 11 },
+              splitLine: { lineStyle: { color: palette.splitLine } },
+            }
+          : {
+              type: 'value',
+              name:
+                effectiveScale === 'pct'
+                  ? lang === 'zh'
+                    ? '佔總投注額 (%)'
+                    : '% of Gross Turnover'
+                  : effectiveScale === 'yoy'
+                    ? lang === 'zh'
+                      ? '按年變動 (%)'
+                      : 'YoY %'
+                    : lang === 'zh'
+                      ? `指數 (${indexedAnchorRow.fy_short}=100)`
+                      : `Index (${indexedAnchorRow.fy_short}=100)`,
+              nameTextStyle: { color: palette.textSecondary, fontSize: 11 },
+              axisLabel: {
+                color: palette.textSecondary,
+                fontSize: 11,
+                formatter: effectiveScale === 'pct' || effectiveScale === 'yoy' ? '{value}%' : '{value}',
+              },
+              splitLine: { lineStyle: { color: palette.splitLine } },
+            };
+
+    return {
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: palette.tooltipBg,
+        borderColor: palette.tooltipBorder,
+        textStyle: { color: palette.textPrimary, fontSize: 12 },
+        formatter: (params: unknown) => {
+          const items = (params as { seriesName: string; value: number | null; color: string; axisValue: string }[]) ?? [];
+          if (!items.length) return '';
+          const fyLabel = items[0].axisValue;
+          const rowsHtml = items
+            .filter((it) => it.value !== null && it.value !== undefined)
+            .map((it) => {
+              const formatted =
+                effectiveScale === 'pct'
+                  ? `${Number(it.value).toFixed(1)}%`
+                  : effectiveScale === 'yoy'
+                    ? `${Number(it.value) > 0 ? '+' : ''}${Number(it.value).toFixed(1)}%`
+                    : effectiveScale === 'indexed'
+                      ? `${Number(it.value).toFixed(1)}`
+                      : fmtCurrencyB(Number(it.value), lang, 2);
+              return `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.5">
+                <span style="display:inline-flex;align-items:center;gap:6px">
+                  <span style="width:8px;height:8px;border-radius:999px;background:${it.color};display:inline-block"></span>
+                  <span>${it.seriesName}</span>
+                </span>
+                <b style="font-variant-numeric:tabular-nums">${formatted}</b>
+              </div>`;
+            })
+            .join('');
+          return `<div style="font-weight:700;margin-bottom:4px">FY${fyLabel}</div>${rowsHtml}`;
+        },
+      },
+      legend: {
+        type: 'scroll',
+        top: 4,
+        itemWidth: 14,
+        itemHeight: 8,
+        textStyle: { color: palette.textSecondary, fontSize: 11 },
+      },
+      grid: {
+        top: 68,
+        right: effectiveScale === 'dual' ? 48 : 20,
+        bottom: 34,
+        left: 44,
+        containLabel: true,
+      },
+      xAxis: {
+        type: 'category',
+        data: visibleFys,
+        axisLine: { lineStyle: { color: palette.axisLine } },
+        axisLabel: { color: palette.textSecondary, fontSize: 11 },
+      },
+      yAxis,
+      series,
+    };
+  }, [dataset.financials, displayMode, indexedAnchorRow, lang, markArea, markLine, palette, slice, startIdx, trendScale, visibleFys]);
 
   // Chart 2: 25-Year Structural Wagering & Lottery Turnover
   const turnoverOption = useMemo<EChartsOption>(() => {
@@ -642,6 +946,98 @@ export function OverviewView() {
           lang === 'zh'
             ? '*註：慈善信託基金每年審批捐款由馬會年度盈餘及基金歷年投資收益與儲備共同支持，故與政府稅款及獎券基金合計之回饋社會總額可高於單年營運EBITDA。'
             : '*Note: Annual Charities Trust approved donations are funded by both annual Club operating surplus and Charities Trust investment returns/reserves, allowing total community contributions to exceed single-year post-duty surplus.'
+        }
+      />
+
+      {/* All 9 Financial Components Multi-Year Trend */}
+      <ChartCard
+        title={
+          lang === 'zh'
+            ? '全部財務組成部分多年走勢（瀑布圖9項指標）'
+            : 'All Financial Components Multi-Year Trend (9 Waterfall Metrics)'
+        }
+        subtitle={
+          displayMode === 'share'
+            ? lang === 'zh'
+              ? '各財務組成部分佔投注及獎券總額之百分比（點擊圖例可單獨隱藏或聚焦任何線條）'
+              : 'All 9 financial components expressed as % of Gross Turnover (click legend items to isolate any series)'
+            : displayMode === 'yoy'
+              ? lang === 'zh'
+                ? '全部9項財務組成部分之按年增長率 (%)（點擊圖例可單獨隱藏或聚焦任何線條）'
+                : 'Year-over-year percentage change across all 9 financial components (click legend items to isolate any series)'
+              : trendScale === 'indexed'
+                ? lang === 'zh'
+                  ? `全部9項指標以 ${indexedAnchorRow.fy} 為基準（= 100）之相對增長軌跡`
+                  : `Relative growth trajectories indexed to ${indexedAnchorRow.fy} = 100 across all 9 financial components`
+                : trendScale === 'log'
+                  ? lang === 'zh'
+                    ? '對數尺度同時呈獻千億級總投注額與數十億級非博彩收入／慈善捐款走勢'
+                    : 'Logarithmic scale displaying HK$330B+ Gross Turnover alongside HK$5–50B Club P&L & Charity lines'
+                  : lang === 'zh'
+                    ? '左軸為總投注額及派彩（千億級），右軸為總收入、博彩／非博彩收入、營運成本、EBITDA、稅款及慈善捐款'
+                    : 'Left axis: Gross Turnover & Winning Payouts; Right axis: Club Revenue, OpEx, EBITDA, Tax/Duty & Charities (click legend to isolate)'
+        }
+        chartId="overview_financial_components_trend"
+        option={financialComponentsOption}
+        height={380}
+        exportFilename="hkjc_financial_components_trend"
+        headerRight={
+          displayMode !== 'share' && displayMode !== 'yoy' ? (
+            <div
+              className="inline-flex rounded-lg border p-0.5"
+              style={{
+                backgroundColor: 'var(--bg-surface-alt)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              {(
+                [
+                  ['dual', text.scaleDual],
+                  ['log', text.scaleLog],
+                  ['indexed', text.scaleIndexed],
+                ] as const
+              ).map(([mode, lbl]) => {
+                const active = trendScale === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setTrendScale(mode)}
+                    className="rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer"
+                    style={{
+                      backgroundColor: active ? 'var(--hkjc-navy)' : 'transparent',
+                      color: active ? '#ffffff' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {lbl}
+                  </button>
+                );
+              })}
+            </div>
+          ) : undefined
+        }
+        onExportCsv={() =>
+          downloadCsv('hkjc_financial_components_trend', slice, [
+            { key: 'fy', header: 'Fiscal Year', getValue: (r) => r.fy },
+            { key: 'total_turnover_hkdb', header: 'Gross Turnover (HK$B)', getValue: (r) => r.total_turnover_hkdb },
+            { key: 'payouts_dividends_hkdb', header: 'Winning Payouts (HK$B)', getValue: (r) => r.payouts_dividends_hkdb },
+            { key: 'wagering_revenue_hkdb', header: 'Wagering Revenue (HK$B)', getValue: (r) => r.wagering_revenue_hkdb },
+            { key: 'non_gaming_revenue_hkdb', header: 'Non-Gaming Revenue (HK$B)', getValue: (r) => r.non_gaming_revenue_hkdb },
+            { key: 'total_revenue_hkdb', header: 'Total Club Revenue (HK$B)', getValue: (r) => r.total_revenue_hkdb },
+            { key: 'operating_costs_hkdb', header: 'Operating Costs (HK$B)', getValue: (r) => r.operating_costs_hkdb },
+            { key: 'ebitda_hkdb', header: 'Operating EBITDA (HK$B)', getValue: (r) => r.ebitda_hkdb },
+            {
+              key: 'tax_duty_lotteries_hkdb',
+              header: 'Tax, Duty & Lotteries Fund (HK$B)',
+              getValue: (r) => Number((r.betting_duty_tax_hkdb + r.lotteries_fund_hkdb).toFixed(2)),
+            },
+            { key: 'charity_donations_hkdb', header: 'Charities Trust Donations (HK$B)', getValue: (r) => r.charity_donations_hkdb },
+          ])
+        }
+        footnote={
+          lang === 'zh'
+            ? '註：投注總額、博彩稅及獎券基金與慈善捐款涵蓋完整25年（FY01/02–FY25/26）；派彩、總收入、博彩／非博彩收入、營運成本及EBITDA按現行綜合財務摘要口徑由FY19/20起列示。'
+            : 'Note: Gross Turnover, Tax/Duty & Lotteries Fund, and Charities Trust Donations span all 25 fiscal years (FY01/02–FY25/26); Winning Payouts, Club Revenue, Operating Costs, and Operating EBITDA begin in FY19/20 under modern consolidated IFRS disclosures.'
         }
       />
 

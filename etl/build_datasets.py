@@ -638,6 +638,16 @@ def build_audit_manifest(registry: dict[str, Any]) -> dict[str, Any]:
             "gap_note_en": "Comparable Total Revenue, Operating Costs, and EBITDA disclosures are charted for FY2019/20–FY2025/26; earlier years (FY2001/02–FY2018/19) used legacy net-margin presentation and are intentionally left null to avoid apples-to-oranges backfills.",
             "gap_note_zh": "可比對之總收入、營運成本及EBITDA採用2019/20–2025/26年度口徑；較早年度會計列報口徑不同，故留空（null）以維持數據嚴謹。",
         },
+        "overview_financial_components_trend": {
+            "tier": "Tier 1 / Tier 2",
+            "coverage_en": "25Y (FY01/02–FY25/26): Turnover, Tax/Duty & Charities | FY19/20+: Payouts, Revenue, Costs & EBITDA",
+            "coverage_zh": "25年完整：總投注額、稅款及獎券基金、慈善捐款 | 2019/20+：派彩、總收入、營運成本及EBITDA",
+            "source_ids": ["HKJC_AR_01_06", "HKJC_AR_06_13", "HKJC_AR_13_19", "HKJC_AR_19_23", "HKJC_AR_23_25", "HKJC_AR_25_26"],
+            "definition_en": "Multi-year trend of all 9 HKJC Value-Distribution Waterfall components: Gross Turnover, Winning Payouts, Wagering Revenue, Non-Gaming Revenue, Total Club Revenue, Operating Costs, Operating EBITDA, Tax/Duty & Lotteries Fund, and Charities Trust Donations.",
+            "definition_zh": "追蹤香港賽馬會價值分配瀑布圖全部9項財務組成部分之多年走勢：投注總額、派彩及獎金、博彩收入、非博彩收入、總收入、營運成本、營運EBITDA、博彩稅及獎券基金，以及慈善信託基金捐款。",
+            "gap_note_en": "Gross Turnover, Tax/Duty & Lotteries Fund, and Charities Trust Donations span all 25 fiscal years. The six modern IFRS P&L lines (Winning Payouts, Wagering Revenue, Non-Gaming Revenue, Total Club Revenue, Operating Costs, Operating EBITDA) start in FY2019/20 without backfilled estimates.",
+            "gap_note_zh": "投注總額、博彩稅及獎券基金與慈善捐款涵蓋完整25個財政年度；其餘6項現行綜合財務報表損益線自2019/20年度起列示，不作推算填補。",
+        },
         "overview_turnover_25y": {
             "tier": "Tier 1",
             "coverage_en": "FY2001/02 – FY2025/26 (Full 25 Years)",
