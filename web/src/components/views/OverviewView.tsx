@@ -5,7 +5,7 @@ import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 import type { BusinessTabId } from '../../types/dataset';
 import { baseChartGrid, buildMilestoneMarkLines, getChartPalette } from '../../utils/echartsTheme';
-import { computeCagr, downloadCsv, fmtCurrencyB, fmtInt, fmtMillions, fmtPct } from '../../utils/formatters';
+import { computeSeriesYoy, downloadCsv, fmtCurrencyB, fmtInt, fmtMillions, fmtPct, formatSpanCagr } from '../../utils/formatters';
 import { ChartCard } from '../charts/ChartCard';
 import { KpiCard } from '../common/KpiCard';
 import { SectionHeading } from '../common/SectionHeading';
@@ -32,7 +32,6 @@ export function OverviewView() {
   const slice = dataset.financials.slice(startIdx, endIdx + 1);
   const latest = slice[slice.length - 1];
   const first = slice[0];
-  const spanYears = Math.max(1, slice.length - 1);
 
   const visibleFys = slice.map((r) => r.fy_short);
   const { markLine, markArea } = buildMilestoneMarkLines(
@@ -48,9 +47,13 @@ export function OverviewView() {
   const activeWfRow =
     waterfallCandidates.find((f) => f.fy === waterfallFy) ??
     waterfallCandidates[waterfallCandidates.length - 1];
-
-  const turnoverCagr = computeCagr(first.total_turnover_hkdb, latest.total_turnover_hkdb, spanYears);
-  const communityCagr = computeCagr(first.total_community_hkdb, latest.total_community_hkdb, spanYears);
+  const activeWfIdx = dataset.financials.findIndex((f) => f.fy === activeWfRow.fy);
+  const activeWfEbitdaYoy = computeSeriesYoy(dataset.financials, activeWfIdx, (r) => r.ebitda_hkdb);
+  const revSliceForCagr = slice.some((r) => r.total_revenue_hkdb !== null) ? slice : waterfallCandidates;
+  const turnoverCagrTag = formatSpanCagr(slice, (r) => r.total_turnover_hkdb, lang);
+  const revenueCagrTag = formatSpanCagr(revSliceForCagr, (r) => r.total_revenue_hkdb, lang);
+  const ebitdaCagrTag = formatSpanCagr(revSliceForCagr, (r) => r.ebitda_hkdb, lang);
+  const communityCagrTag = formatSpanCagr(slice, (r) => r.total_community_hkdb, lang);
 
   // Chart 1: HKJC Value-Distribution Waterfall
   const waterfallOption = useMemo<EChartsOption>(() => {
@@ -840,7 +843,7 @@ export function OverviewView() {
               ? `賽馬 ${latest.racing_share_pct}% · 足球 ${latest.football_share_pct ?? 0}% · 六合彩 ${latest.marksix_share_pct}%`
               : `Racing ${latest.racing_share_pct}% · Football ${latest.football_share_pct ?? 0}% · Mark Six ${latest.marksix_share_pct}%`
           }
-          secondaryTag={turnoverCagr !== null ? `CAGR ${fmtPct(turnoverCagr, true, 1)}` : undefined}
+          secondaryTag={turnoverCagrTag}
           accent="green"
         />
         <KpiCard
@@ -856,7 +859,7 @@ export function OverviewView() {
               ? `博彩 ${fmtCurrencyB(activeWfRow.wagering_revenue_hkdb, lang, 1)} · 非博彩 ${fmtCurrencyB(activeWfRow.non_gaming_revenue_hkdb, lang, 1)}`
               : `Gaming ${fmtCurrencyB(activeWfRow.wagering_revenue_hkdb, lang, 1)} · Non-Gaming ${fmtCurrencyB(activeWfRow.non_gaming_revenue_hkdb, lang, 1)}`
           }
-          secondaryTag="Tier 2 (FY19/20+)"
+          secondaryTag={revenueCagrTag}
           accent="navy"
         />
         <KpiCard
@@ -866,12 +869,13 @@ export function OverviewView() {
               : `Operating Surplus / EBITDA (${activeWfRow.fy})`
           }
           value={fmtCurrencyB(activeWfRow.ebitda_hkdb, lang, 1)}
+          yoyPct={activeWfEbitdaYoy}
           sublabel={
             lang === 'zh'
               ? `EBITDA利潤率 ${fmtPct(activeWfRow.ebitda_margin_pct, false, 1)} · 營運成本 ${fmtCurrencyB(activeWfRow.operating_costs_hkdb, lang, 1)}`
               : `EBITDA Margin ${fmtPct(activeWfRow.ebitda_margin_pct, false, 1)} · OpEx ${fmtCurrencyB(activeWfRow.operating_costs_hkdb, lang, 1)}`
           }
-          secondaryTag={lang === 'zh' ? '扣除博彩稅前' : 'Pre-Duty Surplus'}
+          secondaryTag={ebitdaCagrTag}
           accent="teal"
         />
         <KpiCard
@@ -883,7 +887,7 @@ export function OverviewView() {
               ? `稅款 ${fmtCurrencyB(latest.betting_duty_tax_hkdb, lang, 1)} · 獎券基金 ${fmtCurrencyB(latest.lotteries_fund_hkdb, lang, 1)} · 慈善 ${fmtCurrencyB(latest.charity_donations_hkdb, lang, 1)}`
               : `Tax ${fmtCurrencyB(latest.betting_duty_tax_hkdb, lang, 1)} · Lotteries ${fmtCurrencyB(latest.lotteries_fund_hkdb, lang, 1)} · Charity ${fmtCurrencyB(latest.charity_donations_hkdb, lang, 1)}`
           }
-          secondaryTag={communityCagr !== null ? `CAGR ${fmtPct(communityCagr, true, 1)}` : undefined}
+          secondaryTag={communityCagrTag}
           accent="gold"
         />
       </div>

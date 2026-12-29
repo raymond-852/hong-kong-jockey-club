@@ -4,7 +4,7 @@ import { Banknote, Flag } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 import { baseChartGrid, buildMilestoneMarkLines, getChartPalette } from '../../utils/echartsTheme';
-import { computeCagr, downloadCsv, fmtCurrencyB, fmtCurrencyM, fmtInt, fmtMillions, fmtPct } from '../../utils/formatters';
+import { computeSeriesYoy, downloadCsv, fmtCurrencyB, fmtCurrencyM, fmtInt, fmtMillions, formatSpanCagr } from '../../utils/formatters';
 import { ChartCard } from '../charts/ChartCard';
 import { KpiCard } from '../common/KpiCard';
 import { SectionHeading } from '../common/SectionHeading';
@@ -19,8 +19,6 @@ export function RacingView() {
   const finSlice = dataset.financials.slice(startIdx, endIdx + 1);
   const latest = slice[slice.length - 1];
   const latestFin = finSlice[finSlice.length - 1];
-  const first = slice[0];
-  const spanYears = Math.max(1, slice.length - 1);
   const visibleFys = slice.map((r) => r.fy_short);
 
   const { markLine, markArea } = buildMilestoneMarkLines(
@@ -31,7 +29,11 @@ export function RacingView() {
     palette
   );
 
-  const racingCagr = computeCagr(first.total_racing_turnover_hkdb, latest.total_racing_turnover_hkdb, spanYears);
+  const racingCagrTag = formatSpanCagr(slice, (r) => r.total_racing_turnover_hkdb, lang);
+  const comminglingCagrTag = formatSpanCagr(slice, (r) => r.commingling_turnover_hkdb, lang);
+  const localRacesYoy = computeSeriesYoy(dataset.racing, endIdx, (r) => r.local_races);
+  const localRacesCagrTag = formatSpanCagr(slice, (r) => r.local_races, lang);
+  const attendanceCagrTag = formatSpanCagr(slice, (r) => r.racecourse_attendance_m, lang);
 
   // Ops Chart 1: Race Meetings, Local Races & Simulcast Expansion
   const meetingsOption = useMemo<EChartsOption>(() => {
@@ -409,10 +411,10 @@ export function RacingView() {
           yoyPct={latestFin.racing_yoy_pct}
           sublabel={
             lang === 'zh'
-              ? `每賽馬日 ${fmtCurrencyM(latest.turnover_per_meeting_hkdm, lang, 0)} · 每場 ${fmtCurrencyM(latest.turnover_per_race_hkdm, lang, 1)}`
-              : `${fmtCurrencyM(latest.turnover_per_meeting_hkdm, lang, 0)}/meeting · ${fmtCurrencyM(latest.turnover_per_race_hkdm, lang, 1)}/race`
+              ? `佔馬會總投注額 ${latestFin.racing_share_pct}% · 每賽馬日 ${fmtCurrencyM(latest.turnover_per_meeting_hkdm, lang, 0)}`
+              : `${latestFin.racing_share_pct}% of Total HKJC Turnover · ${fmtCurrencyM(latest.turnover_per_meeting_hkdm, lang, 0)}/meeting`
           }
-          secondaryTag={racingCagr !== null ? `CAGR ${fmtPct(racingCagr, true, 1)}` : undefined}
+          secondaryTag={racingCagrTag}
           accent="green"
         />
         <KpiCard
@@ -428,16 +430,19 @@ export function RacingView() {
                 ? '匯合彩池於FY2013/14推出'
                 : 'Commingling launched in FY2013/14'
           }
+          secondaryTag={comminglingCagrTag}
           accent="gold"
         />
         <KpiCard
           label={lang === 'zh' ? `本地及越洋轉播賽事 (${latest.fy})` : `Local & Simulcast Races (${latest.fy})`}
           value={`${fmtInt(latest.local_races)} / ${latest.simulcast_races ? fmtInt(latest.simulcast_races) : '—'}`}
+          yoyPct={localRacesYoy}
           sublabel={
             lang === 'zh'
               ? `${latest.local_meetings} 本地賽馬日 · ${latest.simulcast_days ?? '—'} 越洋轉播日`
               : `${latest.local_meetings} local meetings · ${latest.simulcast_days ?? '—'} simulcast days`
           }
+          secondaryTag={localRacesCagrTag}
           accent="navy"
         />
         <KpiCard
@@ -453,6 +458,7 @@ export function RacingView() {
                 ? `每賽馬日平均 ${fmtInt(latest.attendance_per_meeting)} 人`
                 : `Avg ${fmtInt(latest.attendance_per_meeting)} / meeting`
           }
+          secondaryTag={attendanceCagrTag}
           accent="teal"
         />
       </div>

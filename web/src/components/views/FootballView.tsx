@@ -4,7 +4,7 @@ import { Banknote, CircleDot } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 import { baseChartGrid, buildMilestoneMarkLines, getChartPalette } from '../../utils/echartsTheme';
-import { computeCagr, downloadCsv, fmtCurrencyB, fmtCurrencyM, fmtInt, fmtPct } from '../../utils/formatters';
+import { computeSeriesYoy, downloadCsv, fmtCurrencyB, fmtCurrencyM, fmtInt, formatSpanCagr } from '../../utils/formatters';
 import { ChartCard } from '../charts/ChartCard';
 import { KpiCard } from '../common/KpiCard';
 import { SectionHeading } from '../common/SectionHeading';
@@ -17,13 +17,10 @@ export function FootballView() {
   const palette = getChartPalette(theme);
   const slice = dataset.football.slice(startIdx, endIdx + 1);
   const latest = slice[slice.length - 1];
-  const activeRows = slice.filter((r) => r.football_turnover_hkdb !== null);
-  const firstActive = activeRows[0];
-  const activeSpan = Math.max(1, activeRows.length - 1);
-  const fbCagr =
-    firstActive && latest.football_turnover_hkdb !== null
-      ? computeCagr(firstActive.football_turnover_hkdb, latest.football_turnover_hkdb, activeSpan)
-      : null;
+  const fbCagrTag = formatSpanCagr(slice, (r) => r.football_turnover_hkdb, lang);
+  const matchesCagrTag = formatSpanCagr(slice, (r) => r.matches_offered, lang);
+  const dutyYoy = computeSeriesYoy(dataset.football, endIdx, (r) => r.total_football_duty_hkdb);
+  const dutyCagrTag = formatSpanCagr(slice, (r) => r.total_football_duty_hkdb, lang);
 
   const visibleFys = slice.map((r) => r.fy_short);
   const { markLine, markArea } = buildMilestoneMarkLines(
@@ -356,13 +353,13 @@ export function FootballView() {
           sublabel={
             latest.share_of_total_turnover_pct !== null
               ? lang === 'zh'
-                ? `佔馬會總投注額 ${latest.share_of_total_turnover_pct}%（最大板塊）`
-                : `${latest.share_of_total_turnover_pct}% of Total HKJC Turnover`
+                ? `佔馬會總投注額 ${latest.share_of_total_turnover_pct}% · 場均 ${fmtCurrencyM(latest.turnover_per_match_hkdm, lang, 2)}`
+                : `${latest.share_of_total_turnover_pct}% of Total HKJC Turnover · ${fmtCurrencyM(latest.turnover_per_match_hkdm, lang, 2)}/match`
               : lang === 'zh'
                 ? '於FY2003/04正式推出'
                 : 'Launched in FY2003/04'
           }
-          secondaryTag={fbCagr !== null ? `CAGR ${fmtPct(fbCagr, true, 1)}` : undefined}
+          secondaryTag={fbCagrTag}
           accent="navy"
         />
         <KpiCard
@@ -374,11 +371,13 @@ export function FootballView() {
               ? `場均投注 ${fmtCurrencyM(latest.turnover_per_match_hkdm, lang, 2)}`
               : `Avg ${fmtCurrencyM(latest.turnover_per_match_hkdm, lang, 2)} / match`
           }
+          secondaryTag={matchesCagrTag}
           accent="green"
         />
         <KpiCard
           label={lang === 'zh' ? `足球博彩稅總額 (${latest.fy})` : `Total Football Duty (${latest.fy})`}
           value={fmtCurrencyB(latest.total_football_duty_hkdb, lang, 1)}
+          yoyPct={dutyYoy}
           sublabel={
             latest.special_football_duty_hkdb
               ? lang === 'zh'
@@ -388,6 +387,7 @@ export function FootballView() {
                 ? '淨投注金收入徵稅50%'
                 : '50% statutory duty on net stake receipts'
           }
+          secondaryTag={dutyCagrTag}
           accent="gold"
         />
         <KpiCard

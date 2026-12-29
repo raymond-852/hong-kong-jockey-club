@@ -4,7 +4,7 @@ import { Banknote, Shield, Users } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 import { baseChartGrid, buildMilestoneMarkLines, getChartPalette } from '../../utils/echartsTheme';
-import { downloadCsv, fmtCurrencyB, fmtInt, fmtPct } from '../../utils/formatters';
+import { downloadCsv, fmtCurrencyB, fmtInt, fmtPct, formatSpanCagr } from '../../utils/formatters';
 import { ChartCard } from '../charts/ChartCard';
 import { KpiCard } from '../common/KpiCard';
 import { SectionHeading } from '../common/SectionHeading';
@@ -18,6 +18,8 @@ export function MembershipView() {
   const slice = dataset.membership.slice(startIdx, endIdx + 1);
   const latest = slice[slice.length - 1];
   const latestFeesRow = [...slice].reverse().find((r) => r.membership_fees_hkdb !== null) ?? latest;
+  const membersCagrTag = formatSpanCagr(slice, (r) => r.total_members, lang);
+  const feesCagrTag = formatSpanCagr(slice, (r) => r.membership_fees_hkdb, lang);
   const visibleFys = slice.map((r) => r.fy_short);
 
   const { markLine, markArea } = buildMilestoneMarkLines(
@@ -290,6 +292,7 @@ export function MembershipView() {
           value={`~${fmtInt(latest.total_members)}`}
           yoyPct={latest.members_yoy_pct}
           sublabel={lang === 'zh' ? '涵蓋全費、賽馬、公司、旅外及會所會員' : 'Across Full, Racing, Corporate, Absent & Clubhouse tiers'}
+          secondaryTag={membersCagrTag}
           accent="green"
         />
         <KpiCard
@@ -313,6 +316,7 @@ export function MembershipView() {
                 : `~HK$${fmtInt(latestFeesRow.fees_per_member_hkd)} / member / yr`
               : undefined
           }
+          secondaryTag={feesCagrTag}
           accent="navy"
         />
         <KpiCard

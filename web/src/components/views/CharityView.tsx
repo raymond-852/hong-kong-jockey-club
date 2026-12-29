@@ -4,7 +4,7 @@ import { Banknote, HeartHandshake } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 import { baseChartGrid, buildMilestoneMarkLines, getChartPalette } from '../../utils/echartsTheme';
-import { computeCagr, downloadCsv, fmtCurrencyB, fmtCurrencyM, fmtInt, fmtPct } from '../../utils/formatters';
+import { computeSeriesYoy, downloadCsv, fmtCurrencyB, fmtCurrencyM, fmtInt, formatSpanCagr } from '../../utils/formatters';
 import { ChartCard } from '../charts/ChartCard';
 import { KpiCard } from '../common/KpiCard';
 import { SectionHeading } from '../common/SectionHeading';
@@ -18,7 +18,6 @@ export function CharityView() {
   const slice = dataset.charity.slice(startIdx, endIdx + 1);
   const latest = slice[slice.length - 1];
   const first = slice[0];
-  const spanYears = Math.max(1, slice.length - 1);
   const visibleFys = slice.map((r) => r.fy_short);
 
   const { markLine, markArea } = buildMilestoneMarkLines(
@@ -31,7 +30,9 @@ export function CharityView() {
 
   const cumulativeCharity = slice.reduce((acc, r) => acc + r.charity_donations_hkdb, 0);
   const cumulativeCommunity = slice.reduce((acc, r) => acc + r.total_community_hkdb, 0);
-  const charityCagr = computeCagr(first.charity_donations_hkdb, latest.charity_donations_hkdb, spanYears);
+  const charityCagrTag = formatSpanCagr(slice, (r) => r.charity_donations_hkdb, lang);
+  const projectsYoy = computeSeriesYoy(dataset.charity, endIdx, (r) => r.projects_supported);
+  const projectsCagrTag = formatSpanCagr(slice, (r) => r.projects_supported, lang);
 
   // Ops Chart 1: Projects Funded & Avg Grant per Project
   const projectsOption = useMemo<EChartsOption>(() => {
@@ -304,17 +305,19 @@ export function CharityView() {
               ? `常規 ${fmtCurrencyB(latest.regular_donations_hkdb, lang, 1)} · 特別 ${fmtCurrencyB(latest.special_donations_hkdb, lang, 1)}`
               : `Regular ${fmtCurrencyB(latest.regular_donations_hkdb, lang, 1)} · Special ${fmtCurrencyB(latest.special_donations_hkdb, lang, 1)}`
           }
-          secondaryTag={charityCagr !== null ? `CAGR ${fmtPct(charityCagr, true, 1)}` : undefined}
+          secondaryTag={charityCagrTag}
           accent="gold"
         />
         <KpiCard
           label={lang === 'zh' ? `獲資助社區項目 (${latest.fy})` : `Projects Supported (${latest.fy})`}
           value={fmtInt(latest.projects_supported)}
+          yoyPct={projectsYoy}
           sublabel={
             lang === 'zh'
               ? `項目平均資助 ${fmtCurrencyM(latest.avg_grant_per_project_hkdm, lang, 1)}`
               : `Avg ${fmtCurrencyM(latest.avg_grant_per_project_hkdm, lang, 1)} / project`
           }
+          secondaryTag={projectsCagrTag}
           accent="green"
         />
         <KpiCard

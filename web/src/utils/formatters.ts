@@ -65,6 +65,43 @@ export function computeCagr(
   return (Math.pow(endVal / startVal, 1 / years) - 1) * 100;
 }
 
+export function computeSeriesYoy<T>(
+  fullSeries: T[],
+  endIdx: number,
+  getVal: (row: T) => number | null | undefined
+): number | null {
+  if (endIdx <= 0 || endIdx >= fullSeries.length) return null;
+  const curr = getVal(fullSeries[endIdx]);
+  const prev = getVal(fullSeries[endIdx - 1]);
+  if (curr === null || curr === undefined || prev === null || prev === undefined || prev === 0) {
+    return null;
+  }
+  return ((curr - prev) / prev) * 100;
+}
+
+export function formatSpanCagr<T>(
+  slice: T[],
+  getVal: (row: T) => number | null | undefined,
+  lang: Lang
+): string | undefined {
+  let firstIdx = -1;
+  let lastIdx = -1;
+  for (let i = 0; i < slice.length; i++) {
+    const v = getVal(slice[i]);
+    if (v !== null && v !== undefined && v > 0) {
+      if (firstIdx === -1) firstIdx = i;
+      lastIdx = i;
+    }
+  }
+  if (firstIdx === -1 || lastIdx <= firstIdx) return undefined;
+  const yearsCount = lastIdx - firstIdx + 1;
+  const cagr = computeCagr(getVal(slice[firstIdx]), getVal(slice[lastIdx]), lastIdx - firstIdx);
+  if (cagr === null) return undefined;
+  return lang === 'zh'
+    ? `${yearsCount}年 CAGR ${fmtPct(cagr, true, 1)}`
+    : `${yearsCount}Y CAGR ${fmtPct(cagr, true, 1)}`;
+}
+
 export interface CsvColumn<T> {
   key: string;
   header: string;

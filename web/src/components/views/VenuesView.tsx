@@ -4,7 +4,7 @@ import { AlertCircle, Banknote, Building2, MapPin } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 import { baseChartGrid, buildMilestoneMarkLines, getChartPalette } from '../../utils/echartsTheme';
-import { downloadCsv, fmtCurrencyB, fmtInt, fmtMillions } from '../../utils/formatters';
+import { computeSeriesYoy, downloadCsv, fmtCurrencyB, fmtInt, fmtMillions, formatSpanCagr } from '../../utils/formatters';
 import { ChartCard } from '../charts/ChartCard';
 import { KpiCard } from '../common/KpiCard';
 import { SectionHeading } from '../common/SectionHeading';
@@ -18,6 +18,13 @@ export function VenuesView() {
   const slice = dataset.venues.slice(startIdx, endIdx + 1);
   const latest = slice[slice.length - 1];
   const latestWithNonGaming = [...slice].reverse().find((r) => r.non_gaming_revenue_hkdb !== null) ?? latest;
+  const latestNonGamingIdx = dataset.venues.findIndex((r) => r.fy === latestWithNonGaming.fy);
+  const attYoy = computeSeriesYoy(dataset.venues, endIdx, (r) => r.racecourse_attendance_m);
+  const attCagrTag = formatSpanCagr(slice, (r) => r.racecourse_attendance_m, lang);
+  const touristYoy = computeSeriesYoy(dataset.venues, endIdx, (r) => r.tourist_visits_k);
+  const touristCagrTag = formatSpanCagr(slice, (r) => r.tourist_visits_k, lang);
+  const nonGamingYoy = computeSeriesYoy(dataset.venues, latestNonGamingIdx, (r) => r.non_gaming_revenue_hkdb);
+  const nonGamingCagrTag = formatSpanCagr(slice, (r) => r.non_gaming_revenue_hkdb, lang);
   const visibleFys = slice.map((r) => r.fy_short);
 
   const { markLine, markArea } = buildMilestoneMarkLines(
@@ -134,24 +141,29 @@ export function VenuesView() {
         <KpiCard
           label={lang === 'zh' ? `馬場總入場人次 (${latest.fy})` : `Racecourse Attendance (${latest.fy})`}
           value={fmtMillions(latest.racecourse_attendance_m, lang)}
+          yoyPct={attYoy}
           sublabel={lang === 'zh' ? '沙田及跑馬地馬場全季合計' : 'Combined Sha Tin & Happy Valley season visits'}
+          secondaryTag={attCagrTag}
           accent="green"
         />
         <KpiCard
           label={lang === 'zh' ? `賽馬旅遊訪客 (${latest.fy})` : `Racing Tourism Visits (${latest.fy})`}
           value={latest.tourist_visits_k !== null ? fmtInt(latest.tourist_visits_k * 1000) : '—'}
-          yoyPct={latest.fy === 'FY2025/26' ? 105.8 : latest.fy === 'FY2024/25' ? 109.7 : null}
+          yoyPct={touristYoy}
           sublabel={lang === 'zh' ? '內地及海外旅客入場人次' : 'Mainland & overseas racecourse tourists'}
+          secondaryTag={touristCagrTag}
           accent="gold"
         />
         <KpiCard
           label={lang === 'zh' ? `非博彩總收入 (${latestWithNonGaming.fy})` : `Non-Gaming Revenue (${latestWithNonGaming.fy})`}
           value={fmtCurrencyB(latestWithNonGaming.non_gaming_revenue_hkdb, lang, 1)}
+          yoyPct={nonGamingYoy}
           sublabel={
             lang === 'zh'
               ? `餐飲會所及其他 ${fmtCurrencyB(latestWithNonGaming.catering_hospitality_other_hkdb, lang, 2)} · 會費 ${fmtCurrencyB(latestWithNonGaming.membership_fees_hkdb, lang, 2)}`
               : `Hospitality/Other ${fmtCurrencyB(latestWithNonGaming.catering_hospitality_other_hkdb, lang, 2)} · Fees ${fmtCurrencyB(latestWithNonGaming.membership_fees_hkdb, lang, 2)}`
           }
+          secondaryTag={nonGamingCagrTag}
           accent="navy"
         />
         <KpiCard

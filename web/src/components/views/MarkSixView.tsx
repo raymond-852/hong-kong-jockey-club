@@ -4,7 +4,7 @@ import { Banknote, Ticket } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 import { t } from '../../i18n/translations';
 import { baseChartGrid, buildMilestoneMarkLines, getChartPalette } from '../../utils/echartsTheme';
-import { computeCagr, downloadCsv, fmtCurrencyB, fmtCurrencyM, fmtInt, fmtPct } from '../../utils/formatters';
+import { computeSeriesYoy, downloadCsv, fmtCurrencyB, fmtCurrencyM, fmtInt, formatSpanCagr } from '../../utils/formatters';
 import { ChartCard } from '../charts/ChartCard';
 import { KpiCard } from '../common/KpiCard';
 import { SectionHeading } from '../common/SectionHeading';
@@ -16,9 +16,9 @@ export function MarkSixView() {
   const text = t(lang);
   const palette = getChartPalette(theme);
   const slice = dataset.marksix.slice(startIdx, endIdx + 1);
+  const finSlice = dataset.financials.slice(startIdx, endIdx + 1);
   const latest = slice[slice.length - 1];
-  const first = slice[0];
-  const spanYears = Math.max(1, slice.length - 1);
+  const latestFin = finSlice[finSlice.length - 1];
   const visibleFys = slice.map((r) => r.fy_short);
 
   const { markLine, markArea } = buildMilestoneMarkLines(
@@ -29,7 +29,12 @@ export function MarkSixView() {
     palette
   );
 
-  const msCagr = computeCagr(first.marksix_turnover_hkdb, latest.marksix_turnover_hkdb, spanYears);
+  const msCagrTag = formatSpanCagr(slice, (r) => r.marksix_turnover_hkdb, lang);
+  const drawsCagrTag = formatSpanCagr(slice, (r) => r.lottery_draws, lang);
+  const snowballsYoy = computeSeriesYoy(dataset.marksix, endIdx, (r) => r.snowball_draws);
+  const snowballsCagrTag = formatSpanCagr(slice, (r) => r.snowball_draws, lang);
+  const lotFundYoy = computeSeriesYoy(dataset.marksix, endIdx, (r) => r.lotteries_fund_hkdb);
+  const lotFundCagrTag = formatSpanCagr(slice, (r) => r.lotteries_fund_hkdb, lang);
 
   // Ops Chart: Lottery Days (Draws) & Special Bonus / Snowball Draws
   const drawsOption = useMemo<EChartsOption>(() => {
@@ -353,10 +358,10 @@ export function MarkSixView() {
           yoyPct={latest.turnover_yoy_pct}
           sublabel={
             lang === 'zh'
-              ? `每期平均 ${fmtCurrencyM(latest.turnover_per_draw_hkdm, lang, 1)}`
-              : `Avg ${fmtCurrencyM(latest.turnover_per_draw_hkdm, lang, 1)} / draw`
+              ? `佔馬會總投注額 ${latestFin.marksix_share_pct}% · 期均 ${fmtCurrencyM(latest.turnover_per_draw_hkdm, lang, 1)}`
+              : `${latestFin.marksix_share_pct}% of Total HKJC Turnover · ${fmtCurrencyM(latest.turnover_per_draw_hkdm, lang, 1)}/draw`
           }
-          secondaryTag={msCagr !== null ? `CAGR ${fmtPct(msCagr, true, 1)}` : undefined}
+          secondaryTag={msCagrTag}
           accent="gold"
         />
         <KpiCard
@@ -364,26 +369,31 @@ export function MarkSixView() {
           value={fmtInt(latest.lottery_draws)}
           yoyPct={latest.draws_yoy_pct}
           sublabel={lang === 'zh' ? '常規每週三期（星期二、四、六／日）' : 'Standard 3 draws/week schedule'}
+          secondaryTag={drawsCagrTag}
           accent="green"
         />
         <KpiCard
           label={lang === 'zh' ? `金多寶特別攪珠日 (${latest.fy})` : `Special Snowball Days (${latest.fy})`}
           value={`${latest.snowball_draws}`}
+          yoyPct={snowballsYoy}
           sublabel={
             lang === 'zh'
               ? '新春、復活節、暑期、中秋、萬聖節及週年等金多寶'
               : 'CNY, Easter, Summer, Mid-Autumn, Halloween & Anniversary snowballs'
           }
+          secondaryTag={snowballsCagrTag}
           accent="navy"
         />
         <KpiCard
           label={lang === 'zh' ? `撥歸政府獎券基金 (${latest.fy})` : `Lotteries Fund Allocation (${latest.fy})`}
           value={fmtCurrencyB(latest.lotteries_fund_hkdb, lang, 2)}
+          yoyPct={lotFundYoy}
           sublabel={
             lang === 'zh'
               ? `另繳獎券博彩稅 ${fmtCurrencyB(latest.lottery_duty_hkdb, lang, 2)} · 馬會佣金 ${fmtCurrencyB(latest.club_commission_hkdb, lang, 2)}`
               : `Plus ${fmtCurrencyB(latest.lottery_duty_hkdb, lang, 2)} Duty · ${fmtCurrencyB(latest.club_commission_hkdb, lang, 2)} Club Commission`
           }
+          secondaryTag={lotFundCagrTag}
           accent="teal"
         />
       </div>

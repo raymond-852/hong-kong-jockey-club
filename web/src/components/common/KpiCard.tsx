@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
+import { useDashboard } from '../../context/DashboardContext';
 import { fmtPct } from '../../utils/formatters';
 
 interface KpiCardProps {
@@ -25,10 +26,12 @@ export function KpiCard({
   secondaryTag,
   accent = 'green',
 }: KpiCardProps) {
+  const { lang } = useDashboard();
   const accentColor = ACCENT_MAP[accent];
   const hasYoy = yoyPct !== null && yoyPct !== undefined && !Number.isNaN(yoyPct);
   const isUp = hasYoy && yoyPct > 0.05;
   const isDown = hasYoy && yoyPct < -0.05;
+  const yoyPrefix = lang === 'zh' ? '按年' : 'YoY';
 
   return (
     <div
@@ -76,7 +79,8 @@ export function KpiCard({
               ) : (
                 <Minus className="h-3.5 w-3.5" />
               )}
-              {fmtPct(yoyPct, true, 1)}
+              <span>{yoyPrefix}</span>
+              <span>{fmtPct(yoyPct, true, 1)}</span>
             </span>
           )}
         </div>
